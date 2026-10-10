@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+_tmp/
+*.log
+.DS_Store
+.env
+.env.production
+
+# Video sumber mentah (115MB) TIDAK boleh ikut ke repo.
+# Vercel akan gagal atau jadi sangat berat kalau file besar ikut ter-deploy.
+# File final yang sudah dikompres (720p, <15MB) ditaruh di public/videos/
+*.mp4
+!public/videos/*.mp4

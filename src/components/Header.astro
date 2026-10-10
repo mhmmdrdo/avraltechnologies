@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+import { waLink } from '../lib/wa';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Halaman beranda memakai tautan WA langsung, halaman detail memakai "/". */
+  useWhatsApp?: boolean;
+}
+
+const { useWhatsApp = true } = Astro.props;
+const homeHref = useWhatsApp ? waLink() : '/';
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-40 border-b border-line/70 bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80"
+>
+  <div class="container-page">
+    <div class="flex h-16 items-center justify-between gap-3">
+      <!-- Logo -->
+      <a
+        href={homeHref}
+        target={useWhatsApp ? '_blank' : undefined}
+        rel={useWhatsApp ? 'noopener noreferrer' : undefined}
+        data-wa={useWhatsApp ? '' : undefined}
+        data-wa-source={useWhatsApp ? 'header-logo' : undefined}
+        class="flex min-h-[44px] shrink-0 items-center gap-2 py-1"
+        aria-label={`${site.brand} - kembali ke beranda`}
+      >
+        <img
+          src="/images/logo-mark.webp"
+          alt=""
+          width="36"
+          height="36"
+          class="h-9 w-9 object-contain"
+          loading="eager"
+          decoding="async"
+        />
+        <span class="text-[19px] font-extrabold tracking-tight text-ink">
+          {site.brand}
+        </span>
+      </a>
+
+    </div>
+  </div>
+</header>

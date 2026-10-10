@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title={`Halaman tidak ditemukan - ${site.brand}`}
+  description="Halaman yang Anda cari tidak ada. Kembali ke beranda atau chat WhatsApp."
+  noindex
+>
+  <section class="bg-card pt-16">
+    <div class="container-page flex flex-col items-center py-20 text-center sm:py-28">
+      <p class="mb-3 text-[64px] font-extrabold leading-none text-brand sm:text-[88px]">
+        404
+      </p>
+      <h1 class="text-h2 mb-3 text-ink">Halaman ini tidak ditemukan</h1>
+      <p class="text-lead mb-8 max-w-md text-ink-soft">
+        Mungkin tautannya salah atau halamannya sudah dipindahkan. Anda bisa kembali
+        ke beranda, atau langsung tanya kami lewat WhatsApp.
+      </p>
+
+      <div class="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+        <a href="/" class="btn btn-outline w-full sm:w-auto">
+          <Icon name="arrow-left" size={20} />
+          <span>Kembali ke Beranda</span>
+        </a>
+        <WhatsAppButton source="404" class="w-full sm:w-auto" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

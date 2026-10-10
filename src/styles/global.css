@@ -1,0 +1,273 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Font di-host sendiri (latin subset, WOFF2).
+   Tidak ada permintaan ke Google Fonts, jadi halaman lebih cepat
+   dan tidak membocorkan data pengunjung ke pihak ketiga.
+   ========================================================================== */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-800.woff2') format('woff2');
+}
+
+/* ==========================================================================
+   Token desain — diambil dari mockup yang sudah disetujui.
+   Dengan Tailwind v4, blok @theme ini otomatis menghasilkan kelas
+   seperti bg-ink, text-ink-soft, text-display, text-h2, dan sebagainya.
+   ========================================================================== */
+@theme {
+  /* Warna */
+  --color-ink: #2f3033;
+  --color-ink-soft: #5a5b60;
+  --color-brand: #1e4e8c;
+  --color-brand-soft: #e6eef8;
+  --color-brand-ink: #134684;
+  --color-wa: #0b7d4e;
+  --color-wa-dark: #09643e;
+  --color-surface: #faf9fc;
+  --color-card: #ffffff;
+  --color-card-soft: #f9fafc;
+  --color-muted: #f4f3f7;
+  --color-band: #eeeef1;
+  --color-line: #e3e2e6;
+  --color-footer: #2f3033;
+  --color-footer-text: #f1f0f4;
+  --color-footer-muted: #b6bcc0;
+
+  /* Tipografi. Semua ukuran minimal 16px sesuai PRD,
+     dan pakai clamp() supaya mengubah ukuran mengikuti lebar layar. */
+  --font-sans:
+    'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+
+  --text-display: clamp(1.9rem, 1.3rem + 2.9vw, 3rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 800;
+
+  --text-h2: clamp(1.5rem, 1.22rem + 1.4vw, 2.25rem);
+  --text-h2--line-height: 1.22;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 800;
+
+  --text-h3: clamp(1.15rem, 1.09rem + 0.32vw, 1.375rem);
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 700;
+
+  --text-lead: clamp(1.0625rem, 1.0rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+
+  /* Radius & bayangan */
+  --radius-card: 1rem;
+  --radius-card-lg: 1.25rem;
+  --shadow-card: 0 2px 8px rgb(47 48 51 / 0.06);
+  --shadow-card-hover: 0 8px 28px rgb(47 48 51 / 0.12);
+  --shadow-wa: 0 8px 24px rgb(11 125 78 / 0.28);
+}
+
+/* ==========================================================================
+   Dasar
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink-soft);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Semua fokus terlihat jelas — penting untuk pengguna keyboard
+     dan untuk navigasi dengan tablet. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Komponen yang dipakai berulang
+   ========================================================================== */
+@layer components {
+  /* Lebar konten + jarak tepi yang konsisten dan responsif.
+     Dimulai dari 360px, lalu melebar mengikuti layar. */
+  .container-page {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Tombol besar: tinggi minimal 52px supaya nyaman diklik
+     oleh jari orang dewasa, sesuai PRD (minimal 48px). */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 52px;
+    padding: 0.85rem 1.75rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.18s ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-wa {
+    background-color: var(--color-wa);
+    color: #fff;
+    box-shadow: var(--shadow-wa);
+  }
+  .btn-wa:hover {
+    background-color: var(--color-wa-dark);
+  }
+
+  .btn-outline {
+    background-color: var(--color-card);
+    color: var(--color-brand);
+    border: 2px solid var(--color-brand-soft);
+  }
+  .btn-outline:hover {
+    background-color: var(--color-brand-soft);
+  }
+
+  /* Label kecil untuk jenis usaha / kicker.
+     PRD menetapkan ukuran teks minimal 16px, jadi label ini
+     tetap 16px walaupun kelihatan seperti label. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--color-brand-soft);
+    color: var(--color-brand-ink);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .card {
+    background-color: var(--color-card);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Judul bagian */
+  .section-title {
+    font-size: var(--text-h2);
+    font-weight: 800;
+    color: var(--color-ink);
+    letter-spacing: -0.015em;
+    line-height: 1.22;
+  }
+}
+
+/* ==========================================================================
+   Utilitas kecil
+   ========================================================================== */
+@layer utilities {
+  /* Ruang ekstra di bawah halaman supaya tombol WhatsApp yang melayang
+     tidak menutupi isi bagian paling bawah / footer. */
+  .pb-safe {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 768px) {
+    .pb-safe {
+      padding-bottom: 2rem;
+    }
+  }
+
+  /* Sembunyikan scrollbar tapi tetap bisa di-scroll (galeri kartu) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../config/site';
+import { projects, type Project, getOtherProjects } from '../../data/projects';
+import { projectWaMessage } from '../../lib/wa';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const otherProjects = getOtherProjects(project.slug, 2);
+
+const blocks = [
+  {
+    icon: 'warning' as const,
+    title: 'Masalah sebelumnya',
+    text: project.problem,
+    tone: 'muted' as const,
+  },
+  {
+    icon: 'wrench' as const,
+    title: 'Solusi yang kami buat',
+    text: project.solution,
+    tone: 'muted' as const,
+  },
+  {
+    icon: 'check-circle' as const,
+    title: 'Hasilnya',
+    text: project.result,
+    tone: 'brand' as const,
+  },
+];
+---
+
+<BaseLayout
+  title={`${project.title} - ${site.brand}`}
+  description={`${project.cardLine} Lihat contoh sistem ${project.businessType} yang dibuat ${site.brand}.`}
+  image={`/images/thumb-${project.slug}.webp`}
+>
+  <!-- Kembali ke beranda -->
+  <div class="bg-surface pt-16">
+    <div class="container-page py-3">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[16px] font-bold text-brand transition-colors hover:text-brand-ink hover:underline"
+      >
+        <Icon name="arrow-left" size={20} />
+        <span>Kembali ke Beranda</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Judul + video -->
+  <section class="bg-surface pb-14 sm:pb-16">
+    <div class="container-page">
+      <div class="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+        <span class="chip mb-3">
+          <Icon name={project.icon} size={16} />
+          <span>{project.businessType}</span>
+        </span>
+        <h1 class="text-display mb-3 text-ink">{project.title}</h1>
+        <p class="text-lead text-ink-soft">{project.tagline}</p>
+      </div>
+
+      <div class="mx-auto max-w-[880px]">
+        <!-- Video demo, atau penggantinya kalau video belum tersedia -->
+        <div
+          class="relative aspect-video w-full overflow-hidden rounded-card-lg bg-muted shadow-card"
+        >
+          {
+            project.video ? (
+              <video
+                class="h-full w-full bg-ink"
+                controls
+                playsinline
+                preload="metadata"
+                poster={project.video.poster}
+                data-track-video={project.slug}
+              >
+                <source src={project.video.src} type="video/mp4" />
+                Browser Anda tidak mendukung pemutar video.{' '}
+                <a href={project.video.src} class="underline">
+                  Unduh videonya di sini
+                </a>
+                .
+              </video>
+            ) : (
+              <img
+                src={`/images/thumb-${project.slug}.webp`}
+                alt={`Tampilan sistem ${project.businessType} yang dibuat Avral Tech`}
+                width="1280"
+                height="720"
+                class="h-full w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+            )
+          }
+
+          {
+            !project.video && (
+              <div class="absolute inset-0 flex items-center justify-center bg-ink/45 p-5">
+                <div class="max-w-md rounded-card bg-card p-5 text-center shadow-card-hover sm:p-6">
+                  <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand">
+                    <Icon name="film" size={24} />
+                  </div>
+                  <p class="mb-1 text-[17px] font-bold text-ink">
+                    Video demo sedang disiapkan
+                  </p>
+                  <p class="text-[16px] leading-relaxed text-ink-soft">
+                    Kami sedang menyiapkan versi ringkas 1-2 menit. Kalau Anda mau
+                    penjelasan sekarang, langsung chat kami ya.
+                  </p>
+                </div>
+              </div>
+            )
+          }
+
+          {/* Catatan "Data dummy" sengaja TIDAK ditempel sebagai elemen
+              HTML di atas pemutar.
+
+              Saat video diputar layar penuh, browser hanya merender
+              elemen <video> itu sendiri. Elemen lain di halaman, termasuk
+              label berposisi tetap, sama sekali tidak terlihat. Label
+              seperti itu juga tidak muncul di pemutar bawaan iPhone.
+
+              Karena itu labelnya dicetak langsung ke dalam berkas video
+              (lihat scripts/build-video.mjs). Dengan begitu label tetap
+              terlihat di mana pun video diputar, tidak bisa terpotong,
+              dan website ini tetap tanpa JavaScript. */}
+        </div>
+
+        <p
+          class="mt-3 flex items-center justify-center gap-1.5 text-[16px] text-ink-soft"
+        >
+          <Icon name="film" size={18} class="shrink-0" />
+          <span>
+            {project.video
+              ? `Video demo, ${project.video.durationLabel}`
+              : 'Video demo 1-2 menit akan segera hadir'}
+          </span>
+        </p>
+
+        <!-- Catatan data contoh -->
+        <p
+          class="mt-4 flex items-start gap-2.5 rounded-card bg-brand-soft/60 p-4 text-[16px] leading-relaxed text-brand-ink"
+        >
+          <Icon name="info" size={20} class="mt-0.5 shrink-0" />
+          <span>{project.dummyDataNote}</span>
+        </p>
+      </div>
+
+      <!-- Masalah / Solusi / Hasil -->
+      <div
+        class="mx-auto mt-12 grid max-w-[1040px] grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-3 sm:gap-6"
+      >
+        {
+          blocks.map((block) => (
+            <div
+              class:list={[
+                'rounded-card-lg p-6 sm:p-7',
+                block.tone === 'brand' ? 'bg-brand-soft' : 'bg-muted',
+              ]}
+            >
+              <div
+                class:list={[
+                  'mb-4 flex h-12 w-12 items-center justify-center rounded-xl shadow-card',
+                  block.tone === 'brand' ? 'bg-card text-brand' : 'bg-card text-ink',
+                ]}
+              >
+                <Icon name={block.icon} size={26} />
+              </div>
+              <h2 class="text-h3 mb-2 text-ink">{block.title}</h2>
+              <p
+                class:list={[
+                  'leading-relaxed',
+                  block.tone === 'brand'
+                    ? 'font-semibold text-ink'
+                    : 'text-ink-soft',
+                ]}
+              >
+                {block.text}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ajakan konsultasi -->
+  <section class="bg-muted py-14 sm:py-16">
+    <div class="container-page">
+      <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <h2 class="section-title mb-2">Usaha Anda mirip ini?</h2>
+        <p class="text-lead mb-7 text-ink-soft">
+          Ceritakan usaha Anda, kami bantu sesuai kebutuhan.
+        </p>
+        <WhatsAppButton
+          source="detail-cta"
+          project={project.slug}
+          message={projectWaMessage(project.title)}
+          label="Usaha saya mirip ini, mau konsultasi"
+          class="w-full"
+        />
+       
+      </div>
+    </div>
+  </section>
+
+  <!-- Project lainnya -->
+  {
+    otherProjects.length > 0 && (
+      <section class="bg-card py-14 sm:py-16">
+        <div class="container-page">
+          <div class="mb-8">
+            <h2 class="text-h2 text-ink">Project lainnya</h2>
+            <p class="mt-1 text-ink-soft">
+              Solusi nyata yang sudah berjalan lancar di tempat usaha klien.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+            {otherProjects.map((other) => (
+              <ProjectCard project={other} size="compact" />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

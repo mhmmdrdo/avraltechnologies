@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+import { waLink } from '../lib/wa';
+
+interface Props {
+  /** Asal tombol untuk pencatatan Meta Pixel. */
+  source: string;
+  /** Nama project, diisi hanya di halaman detail. */
+  project?: string;
+  /** Pesan awal yang sudah terisi di WhatsApp. */
+  message?: string;
+  label?: string;
+  /** Tampilan melayang: bulat tanpa teks di layar sempit. */
+  variant?: 'button' | 'floating';
+  class?: string;
+}
+
+const {
+  source,
+  project,
+  message,
+  label = 'Konsultasi Gratis lewat WhatsApp',
+  variant = 'button',
+  class: className = '',
+} = Astro.props;
+
+const href = waLink(message);
+---
+
+{
+  variant === 'floating' ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa
+      data-wa-source={source}
+      data-wa-project={project ?? ''}
+      aria-label="Chat WhatsApp"
+      class:list={[
+        'fixed right-4 z-50 flex items-center justify-center gap-2 rounded-full bg-wa font-bold text-white shadow-[0_8px_24px_rgba(11,125,78,0.35)] transition-colors hover:bg-wa-dark h-14 w-14 sm:h-auto sm:w-auto sm:px-5 sm:py-3.5 sm:text-[16px]',
+        className,
+      ]}
+      style="bottom: max(1rem, env(safe-area-inset-bottom, 0px));"
+    >
+      <Icon name="whatsapp" size={26} class="shrink-0" />
+      <span class="hidden sm:inline">Chat WhatsApp</span>
+    </a>
+  ) : (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-wa
+      data-wa-source={source}
+      data-wa-project={project ?? ''}
+      class:list={['btn btn-wa w-full sm:w-auto', className]}
+    >
+      <Icon name="whatsapp" size={24} class="shrink-0" />
+      <span>{label}</span>
+    </a>
+  )
+}

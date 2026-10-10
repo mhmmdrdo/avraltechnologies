@@ -1,0 +1,55 @@
+{
+  "keuangan-organisasi": {
+    "posterAt": 8,
+    "masks": [],
+    "watermark": "Data dummy"
+  },
+  "lapor-bon": {
+    "posterAt": 62,
+    "masks": [
+      {
+        "start": 0,
+        "end": 28,
+        "x": 132,
+        "y": 42,
+        "w": 128,
+        "h": 30,
+        "note": "Nomor HP di header"
+      },
+      {
+        "start": 27,
+        "end": 32.5,
+        "x": 462,
+        "y": 258,
+        "w": 268,
+        "h": 50,
+        "note": "Email pada layar masuk"
+      }
+    ],
+    "watermark": "Data dummy"
+  },
+  "koperasi": {
+    "posterAt": 5,
+    "masks": [
+      {
+        "start": 149,
+        "end": 162,
+        "x": 776,
+        "y": 40,
+        "w": 222,
+        "h": 34,
+        "note": "Nama koperasi pada judul laporan"
+      },
+      {
+        "start": 161.8,
+        "end": 168.5,
+        "x": 265,
+        "y": 196,
+        "w": 560,
+        "h": 166,
+        "note": "Nama dan email pengguna di Manajemen Pengguna"
+      }
+    ],
+    "watermark": "Data dummy"
+  }
+}

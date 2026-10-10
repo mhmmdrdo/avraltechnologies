@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  icon?: Parameters<typeof Icon>[0]['name'];
+  title: string;
+  description?: string;
+  /** Ikon dengan latar kotak, dipakai kartu manfaat dan cara kerja. */
+  boxed?: boolean;
+}
+
+const { icon, title, description, boxed = true } = Astro.props;
+---
+
+<div class="flex h-full flex-col">
+  {
+    icon && (
+      <div
+        class:list={[
+          'mb-5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl',
+          boxed ? 'bg-brand-soft text-brand' : 'text-brand',
+        ]}
+      >
+        <Icon name={icon} size={boxed ? 26 : 30} />
+      </div>
+    )
+  }
+  <h3 class="text-h3 mb-2 text-ink">{title}</h3>
+  {description && <p class="text-lead text-ink-soft">{description}</p>}
+</div>

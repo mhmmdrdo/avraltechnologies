@@ -1,0 +1,72 @@
+---
+import { site } from '../config/site';
+import { waLink } from '../lib/wa';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-footer text-footer-text">
+  <div class="container-page py-12">
+    <div class="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <!-- Brand -->
+      <div class="max-w-xs">
+        <div class="flex items-center gap-2">
+          <img
+            src="/images/logo-mark-light.webp"
+            alt=""
+            width="32"
+            height="32"
+            class="h-8 w-8 object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="text-lg font-extrabold tracking-tight">{site.brand}</span>
+        </div>
+        <p class="mt-2 text-[16px] text-footer-muted">{site.tagline}</p>
+      </div>
+
+      <!-- Kontak -->
+      <div class="flex flex-col gap-2">
+        <span class="text-[16px] font-bold">Hubungi Kami</span>
+        <a
+          href={waLink()}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa
+          data-wa-source="footer"
+          class="inline-flex min-h-[44px] items-center gap-2 py-1.5 text-[16px] hover:underline"
+        >
+          <Icon name="whatsapp" size={18} class="shrink-0" />
+          <span>{site.whatsappDisplay}</span>
+        </a>
+        {
+          site.email && (
+            <a
+              href={`mailto:${site.email}`}
+              class="inline-flex min-h-[44px] items-center gap-2 py-1.5 text-[16px] text-footer-muted hover:text-footer-text hover:underline"
+            >
+              <Icon name="mail" size={18} class="shrink-0" />
+              <span>{site.email}</span>
+            </a>
+          )
+        }
+        <p class="inline-flex items-center gap-2 py-1 text-[16px] text-footer-muted">
+          <Icon name="clock" size={18} class="shrink-0" />
+          <span>{site.hours}</span>
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p class="text-[16px] text-footer-muted">
+        &copy; {year} {site.brand}. Hak cipta dilindungi undang-undang.
+      </p>
+      <p class="text-[16px] text-footer-muted">
+        Solusi IT &amp; Transformasi Digital Ramah Bisnis
+      </p>
+    </div>
+  </div>
+</footer>

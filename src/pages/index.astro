@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { projects, DUMMY_DATA_NOTE } from '../data/projects';
+import { team, teamIntro } from '../data/team';
+
+const benefits = [
+  {
+    icon: 'clock' as const,
+    title: 'Hemat waktu',
+    description:
+      'Tidak perlu lagi catat dua kali atau menghitung manual setiap tutup toko.',
+  },
+  {
+    icon: 'shield-check' as const,
+    title: 'Data tidak salah atau hilang',
+    description:
+      'Semua tercatat rapi dan aman, mudah dicari kapan saja Anda butuhkan.',
+  },
+  {
+    icon: 'smartphone' as const,
+    title: 'Bisa dipantau dari HP',
+    description:
+      'Lihat penjualan dan stok hari ini, di mana pun Anda sedang berada.',
+  },
+];
+
+const businessTypes = [
+  {
+    icon: 'storefront' as const,
+    title: 'Toko dan UMKM',
+    description: 'Catat stok, kasir, dan laporan harian tanpa ribet.',
+  },
+  {
+    icon: 'medical' as const,
+    title: 'Klinik',
+    description: 'Daftar pasien, riwayat berobat, dan antrean tertib.',
+  },
+  {
+    icon: 'users' as const,
+    title: 'Koperasi',
+    description: 'Catatan simpan pinjam dan saldo anggota selalu rapi.',
+  },
+];
+
+const steps = [
+  {
+    icon: 'chat' as const,
+    title: 'Ceritakan usaha Anda lewat WhatsApp',
+    description:
+      'Cukup kirim pesan singkat tentang kendala pencatatan yang Anda alami saat ini.',
+  },
+  {
+    icon: 'layout' as const,
+    title: 'Kami siapkan contoh yang sesuai kebutuhan',
+    description:
+      'Kami buatkan simulasi tampilan sederhana yang langsung bisa Anda coba dan nilai sendiri.',
+  },
+  {
+    icon: 'support' as const,
+    title: 'Sistem dipakai dan kami dampingi sampai lancar',
+    description:
+      'Kami ajarkan pelan-pelan sampai Anda dan karyawan terbiasa menggunakannya tanpa bingung.',
+  },
+];
+---
+
+<BaseLayout
+  title={`${site.brand} - Sistem Digital untuk Pemilik Usaha`}
+  description="Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai: catat stok, kasir, dan laporan harian bisa dipantau dari HP. Gratis konsultasi lewat WhatsApp."
+>
+  <!-- ============ 1. HERO ============ -->
+  <section class="bg-card pt-16">
+    <div class="container-page py-14 sm:py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Teks -->
+        <div class="lg:col-span-7">
+          <span
+            class="mb-5 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-2 text-[16px] font-bold text-brand-ink"
+          >
+            <Icon name="sparkle" size={17} />
+            <span>Solusi Terpercaya untuk Pemilik Usaha</span>
+          </span>
+
+          <h1 class="text-display mb-5 text-ink">
+            Masih catat stok dan penjualan <span class="text-brand">di buku</span>?
+          </h1>
+
+          <p class="text-lead mb-7 max-w-xl text-ink-soft">
+            Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai, supaya
+            Anda tahu untung rugi setiap hari.
+          </p>
+
+          <div class="flex flex-col items-start gap-3">
+            <WhatsAppButton source="hero" />
+
+            {/* Pengunjung datang dari iklan Meta dan sering tidak tahu
+                ada contoh sistem di bawah. Tombol ini langsung
+                menurunkan mereka ke bagian galeri project. */}
+            <a
+              href="#sistem-yang-kami-kerjakan"
+              class="btn btn-outline w-full sm:w-auto"
+            >
+              <span>Lihat Contoh Sistem</span>
+              <Icon name="arrow-down" size={20} class="shrink-0" />
+            </a>
+
+            <p
+              class="flex items-center gap-2 text-[16px] text-ink-soft"
+            >
+              
+              
+            </p>
+          </div>
+        </div>
+
+        <!-- Pratinjau tampilan sistem -->
+        <div class="lg:col-span-5">
+          <div
+            class="flex flex-col justify-between gap-4 rounded-card-lg border border-line bg-card-soft p-5 shadow-card sm:p-6"
+          >
+            <div
+              class="flex items-center justify-between rounded-xl bg-card px-4 py-2.5 shadow-card"
+            >
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-wa" aria-hidden="true"></span>
+                <span class="text-[16px] font-semibold text-ink">Sistem Aktif</span>
+              </div>
+              <span class="text-[16px] text-ink-soft">Hari Ini</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-card p-3.5 shadow-card">
+                <p class="mb-0.5 text-[16px] text-ink-soft">Penjualan</p>
+                <p class="whitespace-nowrap text-[16px] font-bold text-ink sm:text-[18px]">
+                  Rp 2.450.000
+                </p>
+              </div>
+              <div class="rounded-xl bg-card p-3.5 shadow-card">
+                <p class="mb-0.5 text-[16px] text-ink-soft">Untung Bersih</p>
+                <p class="whitespace-nowrap text-[16px] font-bold text-wa sm:text-[18px]">
+                  Rp 420.000
+                </p>
+              </div>
+              <div
+                class="col-span-2 flex items-center justify-between gap-3 rounded-xl bg-brand-soft p-3"
+              >
+                <span class="text-[16px] font-medium text-brand-ink"
+                  >Stok Tersisa</span
+                >
+                <span class="text-[16px] font-bold text-brand-ink">Aman</span>
+              </div>
+            </div>
+
+            <p class="text-center text-[16px] font-medium text-ink-soft">
+              Contoh tampilan yang bisa Anda pantau sendiri
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. COCOK UNTUK USAHA ANDA ============ -->
+  <section class="bg-band py-14 sm:py-20">
+    <div class="container-page">
+      <h2 class="section-title mb-10 text-center sm:mb-12">Cocok untuk usaha Anda</h2>
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+        {
+          businessTypes.map((item) => (
+            <div class="card flex flex-col items-center p-7 text-center sm:p-8">
+              <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                <Icon name={item.icon} size={32} />
+              </div>
+              <h3 class="text-h3 mb-2 text-ink">{item.title}</h3>
+              <p class="text-lead text-ink-soft">{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. APA YANG ANDA DAPATKAN ============ -->
+  <section class="bg-card py-14 sm:py-20">
+    <div class="container-page">
+      <h2 class="section-title mb-10 text-center sm:mb-12">
+        Apa yang Anda dapatkan
+      </h2>
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+        {
+          benefits.map((item) => (
+            <div class="rounded-card bg-card-soft p-7 shadow-card sm:p-8">
+              <FeatureCard
+                icon={item.icon}
+                title={item.title}
+                description={item.description}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. GALERI SHOWCASE ============ -->
+  <section
+    id="sistem-yang-kami-kerjakan"
+    tabindex="-1"
+    class="scroll-mt-16 bg-band py-14 focus:outline-none sm:py-20"
+  >
+    <div class="container-page">
+      <div class="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+        <h2 class="section-title mb-3">Sistem yang sudah kami kerjakan</h2>
+        <p class="text-lead text-ink-soft">
+          Contoh nyata yang telah membantu memangkas pekerjaan rutin setiap hari.
+        </p>
+      </div>
+
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+
+      <!-- Catatan data contoh -->
+      <p
+        class="mx-auto mt-8 flex max-w-3xl items-start gap-2.5 rounded-card bg-card p-4 text-[16px] leading-relaxed text-ink-soft sm:p-5"
+      >
+        <Icon name="info" size={20} class="mt-0.5 shrink-0 text-brand" />
+        <span>{DUMMY_DATA_NOTE}</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 5. CARANYA MUDAH ============ -->
+  <section class="bg-card py-14 sm:py-20">
+    <div class="container-page">
+      <div class="mx-auto mb-12 max-w-xl text-center sm:mb-14">
+        <h2 class="section-title mb-3">Bagaimana caranya</h2>
+        <p class="text-lead text-ink-soft">
+          Hanya 3 langkah sederhana, tanpa proses berbelit-belit.
+        </p>
+      </div>
+      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+        {
+          steps.map((step, index) => (
+            <div class="relative rounded-card bg-muted p-7 sm:p-8">
+              <span class="mb-4 block text-[36px] font-extrabold leading-none text-brand">
+                0{index + 1}
+              </span>
+              <FeatureCard
+                icon={step.icon}
+                title={step.title}
+                description={step.description}
+                boxed={false}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+ 
+
+  <!-- ============ 7. AJAKAN AKHIR ============ -->
+  <section class="bg-card py-16 sm:py-24">
+    <div class="container-page">
+      <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <h2 class="section-title mb-4">Belum menemukan yang cocok?</h2>
+        <p class="text-lead mb-7 text-ink-soft">
+          Ceritakan usaha Anda, kami buatkan sesuai kebutuhan Anda secara khusus.
+        </p>
+        <WhatsAppButton
+          source="final-cta"
+          label="Konsultasi Gratis lewat WhatsApp"
+          class="mb-4"
+        />
+        <p class="text-[16px] text-ink-soft">
+          Tanpa biaya pendaftaran, tanpa paksaan membeli.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
