@@ -199,6 +199,36 @@ const blocks = [
     </div>
   </section>
 
+  <!-- Modul & fitur yang dibangun (hanya tampil kalau ada) -->
+  {
+    project.modules.length > 0 && (
+      <section class="bg-card py-14 sm:py-16">
+        <div class="container-page">
+          <div class="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+            <h2 class="section-title mb-2">Fitur & Modul yang Dibuat</h2>
+            <p class="text-lead text-ink-soft">
+              {project.modules.length} modul utama yang dibangun dalam sistem ini.
+            </p>
+          </div>
+
+          <div class="mx-auto grid max-w-[920px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            {project.modules.map((mod, i) => (
+              <div class="flex gap-4 rounded-card-lg bg-muted p-5 shadow-card transition-shadow duration-200 hover:shadow-card-hover sm:p-6">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[15px] font-bold text-white">
+                  {i + 1}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-h3 mb-1 text-ink">{mod.title}</h3>
+                  <p class="leading-relaxed text-ink-soft">{mod.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <!-- Ajakan konsultasi -->
   <section class="bg-muted py-14 sm:py-16">
     <div class="container-page">

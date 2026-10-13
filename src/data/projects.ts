@@ -9,6 +9,13 @@ export interface ProjectVideo {
   durationLabel: string;
 }
 
+export interface ProjectModule {
+  /** Nama modul, mis. "Dashboard" atau "Transaksi". */
+  title: string;
+  /** Satu kalimat ringkas menjelaskan fungsi utama modul. */
+  description: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -33,6 +40,11 @@ export interface Project {
    * hanya bagian videonya diganti ilustrasi dan pengingat.
    */
   video: ProjectVideo | null;
+  /**
+   * Modul/fitur utama yang dibangun dalam project ini.
+   * Array kosong berarti bagian modul tidak akan ditampilkan.
+   */
+  modules: ProjectModule[];
 }
 
 export const DUMMY_DATA_NOTE =
@@ -56,6 +68,7 @@ export const projects: Project[] = [
       'Stok tercatat otomatis setiap transaksi, dan laporan harian siap dilihat tanpa perlu menghitung manual.',
     dummyDataNote: DUMMY_DATA_NOTE,
     video: null,
+    modules: [],
   },
   {
     slug: 'klinik',
@@ -74,6 +87,7 @@ export const projects: Project[] = [
       'Antrean tertata, berkas pasien mudah dicari, dan laporan kunjungan harian langsung terlihat.',
     dummyDataNote: DUMMY_DATA_NOTE,
     video: null,
+    modules: [],
   },
   {
     slug: 'koperasi',
@@ -96,6 +110,7 @@ export const projects: Project[] = [
       poster: '/images/poster-koperasi.jpg',
       durationLabel: 'sekitar 2,5 menit',
     },
+    modules: [],
   },
   {
     slug: 'lapor-bon',
@@ -107,17 +122,39 @@ export const projects: Project[] = [
     cardLine:
       'Bon kertas menumpuk dan dicatat manual, sekarang cukup foto lalu langsung rapi.',
     problem:
-      'Pengeluaran toko dicatat dari kertas bon yang menumpuk. Sulit tahu berapa pengeluaran sebenarnya setiap hari, dan sering ada bon yang hilang atau tidak terbaca.',
+      'Pengeluaran operasional toko masih mengandalkan tumpukan kertas bon fisik yang rentan hilang, tercecer, atau tintanya memudar sebelum sempat direkap. Akibatnya, pemilik usaha harus meluangkan waktu berjam-jam untuk mencatat ulang nota secara manual setiap tutup toko, sehingga total pengeluaran harian sulit dipantau secara akurat dan real-time.',
     solution:
-      'Cukup foto bon dari HP, lalu sistem ikut menghitung dan menjadikannya catatan pengeluaran yang rapi.',
+      'Kami mengembangkan aplikasi pelaporan kas berbasis web yang ringan dan ramah ponsel. Karyawan cukup memotret nota belanja dan memasukkan rincian pengeluaran langsung dari smartphone tanpa perlu instalasi aplikasi rumit. Data transaksi dan foto bukti fisik otomatis terarsip aman di cloud, dilengkapi panel verifikasi bagi admin untuk memvalidasi setiap bon sebelum disetujui.',
     result:
-      'Semua pengeluaran tercatat tanpa perlu tulis ulang, dan laporan kas usaha bisa dilihat kapan saja.',
+      'Semua bukti transaksi kini terdokumentasi rapi secara digital tanpa perlu proses tulis ulang manual, memangkas waktu rekapitulasi harian dari berjam-jam menjadi hitungan detik. Arus kas keluar tercatat transparan, risiko bon hilang hilang sepenuhnya, dan laporan keuangan toko siap diakses serta diekspor kapan saja.',
     dummyDataNote: DUMMY_DATA_NOTE,
     video: {
       src: '/videos/lapor-bon.mp4',
       poster: '/images/poster-lapor-bon.jpg',
       durationLabel: 'sekitar 1,5 menit',
     },
+    modules: [
+      {
+        title: 'Pelaporan Karyawan (Mobile Portal)',
+        description:
+          'Akses cepat via magic link WhatsApp untuk foto struk belanja langsung dari kamera ponsel dan input rincian biaya tanpa instal aplikasi.',
+      },
+      {
+        title: 'Verifikasi & Approval (Panel Kontrol)',
+        description:
+          'Pemeriksaan foto struk fisik berdampingan dengan nominal input, persetujuan satu klik, dan catatan revisi admin.',
+      },
+      {
+        title: 'Dashboard & Analitik Kas',
+        description:
+          'Pemantauan akumulasi pengeluaran harian hingga bulanan secara real-time, grafik pos belanja, dan peringatan bon tertunda.',
+      },
+      {
+        title: 'Manajemen Data & Ekspor',
+        description:
+          'Pengelolaan akses staf toko, penyesuaian kategori biaya, serta ekspor rekapitulasi pengeluaran ke Excel atau CSV.',
+      },
+    ],
   },
   {
     slug: 'keuangan-organisasi',
@@ -129,11 +166,11 @@ export const projects: Project[] = [
     cardLine:
       'Pengajuan dana datang lewat pesan bercampur, sekarang rapi dan mudah ditinjau.',
     problem:
-      'Pengajuan dana masuk lewat pesan dan berkas yang bertebaran. Sulit tahu mana yang sudah disetujui, siapa yang mengajukan, dan berapa sisa anggaran yang masih tersedia.',
+      'Pengajuan anggaran, bantuan/reimburse, dan transfer kas dari pengurus cabang masih memakai dokumen fisik atau chat manual. Kantor pusat kesulitan memvalidasi keaslian nota, proses approval berbelit-belit, dan rekap mutasi kas antar daerah sering mengalami selisih perhitungan.',
     solution:
-      'Satu sistem untuk pengajuan dana, persetujuan sesuai peran, pencatatan aset dan rekening, sampai laporan keuangan bulanan.',
+      'Membangun web portal keuangan organisasi terpusat berbasis multi-role (Admin Pusat & Bendahara Cabang). Dilengkapi digitalisasi pengajuan dana, validasi bukti nota secara digital, approval bertingkat otomatis, serta integrasi pencairan langsung ke buku kas.',
     result:
-      'Setiap dana punya riwayat yang jelas, anggaran mudah dipantau, dan laporan bulanan tinggal diunduh.',
+      'Seluruh pengajuan dan pencairan kas tercatat rapi secara transparan dan real-time, bukti transaksi terarsip aman tanpa risiko hilang, serta laporan kas dan kuitansi siap diekspor ke Excel & PDF kapan saja.',
     dummyDataNote:
       'Seluruh isi video di bawah adalah data fiktif (dummy) yang dibuat khusus untuk keperluan showcase: nama orang, nama daerah, nomor rekening, dan nominal semuanya bukan data sungguhan. Sistem yang kami buat akan disesuaikan dengan kebutuhan organisasi Anda.',
     video: {
@@ -141,6 +178,53 @@ export const projects: Project[] = [
       poster: '/images/poster-keuangan-organisasi.jpg',
       durationLabel: 'sekitar 1,5 menit',
     },
+    modules: [
+      {
+        title: 'Dashboard',
+        description:
+          'Pemantauan saldo kas real-time, grafik arus kas bulanan, dan widget status pengajuan dalam satu layar.',
+      },
+      {
+        title: 'Transaksi',
+        description:
+          'Pencatatan kas masuk & keluar dengan pencairan otomatis, serta ekspor kuitansi ke PDF dan rekap ke Excel.',
+      },
+      {
+        title: 'Program Tahunan',
+        description:
+          'Pengajuan rencana anggaran cabang dengan approval bertingkat dan ekspor dokumen rincian ke PDF & Excel.',
+      },
+      {
+        title: 'Bantuan (Reimburse)',
+        description:
+          'Klaim pengeluaran cabang lengkap dengan upload bukti nota digital, revisi berkas, dan pelacakan pencairan.',
+      },
+      {
+        title: 'Transfer ke Daerah',
+        description:
+          'Alokasi dan pencatatan transfer kas pusat ke cabang dengan validasi rekening dan ekspor bukti transfer.',
+      },
+      {
+        title: 'Aset (Inventaris)',
+        description:
+          'Pengajuan pengadaan barang, pembaruan kondisi fisik aset, dan arsip foto atau dokumen perolehan.',
+      },
+      {
+        title: 'History Pengajuan',
+        description:
+          'Rekapitulasi seluruh pengajuan dalam satu tabel audit terpusat dengan filter lanjutan dan ekspor Excel.',
+      },
+      {
+        title: 'Profil Cabang',
+        description:
+          'Pengaturan identitas cabang, alamat, narahubung resmi, dan informasi rekening bank untuk pencairan dana.',
+      },
+      {
+        title: 'Master Data',
+        description:
+          'Manajemen data cabang/daerah dan akun pengguna dengan pembagian hak akses Admin Pusat vs Bendahara Cabang.',
+      },
+    ],
   },
 ];
 

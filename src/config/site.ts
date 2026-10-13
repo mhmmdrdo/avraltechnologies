@@ -28,7 +28,7 @@ export const site = {
   email: '',
 
   hours: 'Senin - Jumat, 08.00 - 20.00 WIB',
-
+  replyTime: 'Gratis, tanpa kewajiban. Biasanya kami balas dalam hitungan menit.',
 
   /**
    * Meta Pixel ID (angka 15-16 digit dari Meta Business Suite > Events Manager).
