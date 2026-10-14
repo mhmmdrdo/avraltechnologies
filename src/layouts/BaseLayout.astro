@@ -1,10 +1,10 @@
 ---
-import { site } from '../config/site';
-import { trackingScript } from '../lib/tracking';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import SmoothScrollProvider from '../components/SmoothScrollProvider.astro';
-import '../styles/global.css';
+import { site } from "../config/site";
+import { trackingScript } from "../lib/tracking";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SmoothScrollProvider from "../components/SmoothScrollProvider.astro";
+import "../styles/global.css";
 
 interface Props {
   title: string;
@@ -18,13 +18,18 @@ interface Props {
 const {
   title,
   description,
-  image = '/images/og-default.png',
+  image = "/images/og-default.png",
   noindex = false,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://avraltech.com')
-  .toString();
-const ogImage = new URL(image, Astro.site ?? 'https://avraltech.com').toString();
+const canonical = new URL(
+  Astro.url.pathname,
+  Astro.site ?? "https://avraltech.com",
+).toString();
+const ogImage = new URL(
+  image,
+  Astro.site ?? "https://avraltech.com",
+).toString();
 
 const tracking = trackingScript(site.metaPixelId);
 ---
@@ -54,8 +59,9 @@ const tracking = trackingScript(site.metaPixelId);
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/images/logo-mark.png" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
 
     <!-- Google Fonts: Plus Jakarta Sans & IBM Plex Mono for Swiss Architectural Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,7 +74,9 @@ const tracking = trackingScript(site.metaPixelId);
     {tracking && <script is:inline set:html={tracking} />}
   </head>
 
-  <body class="bg-[#F9F9F8] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#F9F9F8] antialiased">
+  <body
+    class="bg-[#F9F9F8] text-[#0A0A0A] selection:bg-[#0A0A0A] selection:text-[#F9F9F8] antialiased"
+  >
     <a
       href="#konten"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[90] focus:border focus:border-[#0A0A0A] focus:bg-[#F9F9F8] focus:px-4 focus:py-2.5 focus:font-mono focus:text-xs focus:text-[#0A0A0A] focus:shadow-md"
