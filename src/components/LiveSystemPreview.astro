@@ -1,0 +1,215 @@
+---
+// LiveSystemPreview.astro
+// Perbandingan Interaktif: "Sebelum (Catatan Buku Manual)" vs "Sesudah (Sistem Digital Avral Tech)"
+// Responsif mobile penuh + animasi counter angka GSAP
+---
+
+<div
+  id="live-system-preview"
+  class="relative w-full rounded-2xl border-2 border-[#E2E2DC] bg-white shadow-lg shadow-zinc-200/50 overflow-hidden"
+>
+  <!-- Bar Atas Status -->
+  <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 sm:px-5 sm:py-3 text-xs sm:text-sm">
+    <div class="flex items-center gap-2">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500 animate-dot-pulse shrink-0"></span>
+      <span class="font-extrabold text-[#141416]">Simulasi Nyata</span>
+      <span class="text-zinc-300">|</span>
+      <span id="preview-mode-tag" class="font-bold text-emerald-800">[Sistem Digital]</span>
+    </div>
+    <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] sm:text-xs font-bold text-emerald-800 shrink-0">
+      Bisa dari HP
+    </span>
+  </div>
+
+  <!-- Tab Pemilih: Sebelum vs Sesudah (Responsif) -->
+  <div class="grid grid-cols-2 border-b border-[#E2E2DC] bg-zinc-100 text-xs sm:text-sm">
+    <button
+      type="button"
+      id="btn-tab-before"
+      class="flex items-center justify-center gap-1.5 px-2 sm:px-4 py-3 font-extrabold text-zinc-500 transition-all hover:bg-zinc-200/70 hover:text-zinc-900 cursor-pointer text-center"
+    >
+      <span>❌ <span class="hidden xs:inline">Sebelum:</span> Buku Manual</span>
+    </button>
+    <button
+      type="button"
+      id="btn-tab-after"
+      class="flex items-center justify-center gap-1.5 bg-white px-2 sm:px-4 py-3 font-extrabold text-emerald-800 border-b-2 border-emerald-600 shadow-xs cursor-pointer text-center"
+    >
+      <span>✅ <span class="hidden xs:inline">Sesudah:</span> Sistem Digital</span>
+    </button>
+  </div>
+
+  <!-- PANEL SEBELUM: Buku Manual -->
+  <div id="panel-before" class="hidden p-4 sm:p-7 space-y-3.5">
+    <div class="rounded-xl border border-red-200 bg-red-50/70 p-3.5 sm:p-4">
+      <div class="flex items-center justify-between text-xs font-bold text-red-800 mb-1.5">
+        <span>KONDISI TOKO SEBELUMNYA</span>
+        <span class="bg-red-200/80 text-red-900 px-2 py-0.5 rounded text-[11px]">BANYAK KENDALA</span>
+      </div>
+      <p class="text-xs sm:text-sm font-semibold text-red-950">
+        Catatan di buku tulis &amp; tumpukan kertas bon sering hilang atau selisih.
+      </p>
+    </div>
+
+    <!-- Contoh Masalah Riil -->
+    <div class="space-y-2.5">
+      <div class="rounded-xl border border-zinc-200 bg-[#FAF9F6] p-3 sm:p-4 text-xs sm:text-sm">
+        <p class="font-bold text-zinc-500 uppercase tracking-wide text-[11px]">1. Selisih Stok Barang</p>
+        <p class="mt-1 text-zinc-800 leading-relaxed">
+          Di buku ada 14 sak semen, dicek fisik sisa 8 sak. <strong class="text-red-700">6 sak hilang tidak terlacak.</strong>
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-zinc-200 bg-[#FAF9F6] p-3 sm:p-4 text-xs sm:text-sm">
+        <p class="font-bold text-zinc-500 uppercase tracking-wide text-[11px]">2. Nota Bon Terselip</p>
+        <p class="mt-1 text-zinc-800 leading-relaxed">
+          Bon bensin &amp; nota menumpuk di laci kasir. <strong class="text-amber-800">Tinta memudar saat mau direkap.</strong>
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-2.5 pt-1">
+      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-center">
+        <span class="block text-[11px] sm:text-xs text-zinc-500">Waktu Tutup Toko</span>
+        <span class="mt-0.5 block text-sm sm:text-base font-black text-zinc-800">1 - 2 Jam Rekap</span>
+      </div>
+      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-3 text-center">
+        <span class="block text-[11px] sm:text-xs text-zinc-500">Kepastian Untung</span>
+        <span class="mt-0.5 block text-sm sm:text-base font-black text-red-700">Menebak-nebak</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL SESUDAH: Sistem Digital -->
+  <div id="panel-after" class="block p-4 sm:p-7 space-y-3.5">
+    <!-- Baris Status Sistem -->
+    <div class="flex items-center justify-between rounded-xl bg-emerald-50 border border-emerald-200/80 px-3.5 py-2 sm:px-4 sm:py-2.5">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-600"></span>
+        <span class="text-xs sm:text-sm font-bold text-emerald-950">Laporan Kasir Hari Ini</span>
+      </div>
+      <span class="text-[11px] sm:text-xs font-extrabold text-emerald-800 bg-emerald-200/80 px-2 py-0.5 rounded-full">
+        Real-time di HP
+      </span>
+    </div>
+
+    <!-- Kartu Angka / KPI Utama (Dengan Animasi GSAP Counter) -->
+    <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+      <!-- Total Penjualan -->
+      <div class="rounded-xl border-2 border-emerald-100 bg-[#FAFBF9] p-3 sm:p-4">
+        <span class="text-[11px] sm:text-xs font-bold text-zinc-500 uppercase">Total Penjualan</span>
+        <p id="counter-sales" class="mt-1 text-base sm:text-2xl font-black tracking-tight text-[#141416]">
+          Rp 2.450.000
+        </p>
+        <span class="text-[11px] sm:text-xs font-semibold text-emerald-700">18 transaksi</span>
+      </div>
+
+      <!-- Untung Bersih -->
+      <div class="rounded-xl border-2 border-emerald-100 bg-[#FAFBF9] p-3 sm:p-4">
+        <span class="text-[11px] sm:text-xs font-bold text-zinc-500 uppercase">Untung Bersih</span>
+        <p id="counter-profit" class="mt-1 text-base sm:text-2xl font-black tracking-tight text-emerald-700">
+          Rp 420.000
+        </p>
+        <span class="text-[11px] sm:text-xs font-semibold text-emerald-700">Otomatis hitung</span>
+      </div>
+    </div>
+
+    <!-- Status Stok Barang -->
+    <div class="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-3 sm:p-3.5">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-bold shrink-0">
+          ✓
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-bold text-[#141416]">Stok Barang Tersisa</p>
+          <p class="text-[11px] sm:text-xs text-zinc-500">84 jenis barang terpantau otomatis</p>
+        </div>
+      </div>
+      <span class="rounded-md bg-emerald-100 px-2.5 py-1 text-[11px] sm:text-xs font-extrabold text-emerald-800 shrink-0">
+        AMAN
+      </span>
+    </div>
+
+    <!-- Catatan Penutup -->
+    <p class="text-center text-[11px] sm:text-xs font-semibold text-zinc-500 pt-0.5">
+      Bisa dibuka kapan saja dari HP, tanpa perlu repot mencatat dua kali.
+    </p>
+  </div>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  const tabBefore = document.getElementById('btn-tab-before');
+  const tabAfter = document.getElementById('btn-tab-after');
+  const panelBefore = document.getElementById('panel-before');
+  const panelAfter = document.getElementById('panel-after');
+  const modeTag = document.getElementById('preview-mode-tag');
+
+  // GSAP Counter Animation
+  const animateNumbers = () => {
+    const salesEl = document.getElementById('counter-sales');
+    const profitEl = document.getElementById('counter-profit');
+
+    if (salesEl && profitEl) {
+      const salesTarget = { val: 0 };
+      const profitTarget = { val: 0 };
+
+      gsap.to(salesTarget, {
+        val: 2450000,
+        duration: 1.2,
+        ease: 'power2.out',
+        onUpdate: () => {
+          salesEl.textContent = 'Rp ' + Math.floor(salesTarget.val).toLocaleString('id-ID');
+        },
+      });
+
+      gsap.to(profitTarget, {
+        val: 420000,
+        duration: 1.2,
+        ease: 'power2.out',
+        onUpdate: () => {
+          profitEl.textContent = 'Rp ' + Math.floor(profitTarget.val).toLocaleString('id-ID');
+        },
+      });
+    }
+  };
+
+  // Jalankan animasi angka
+  animateNumbers();
+
+  if (tabBefore && tabAfter && panelBefore && panelAfter && modeTag) {
+    tabBefore.addEventListener('click', () => {
+      panelBefore.classList.remove('hidden');
+      panelAfter.classList.add('hidden');
+
+      tabBefore.classList.add('bg-white', 'text-red-700', 'border-b-2', 'border-red-600');
+      tabBefore.classList.remove('text-zinc-500');
+
+      tabAfter.classList.remove('bg-white', 'text-emerald-800', 'border-b-2', 'border-emerald-600');
+      tabAfter.classList.add('text-zinc-500');
+
+      modeTag.textContent = '[Buku Manual]';
+      modeTag.className = 'font-bold text-red-700';
+
+      gsap.fromTo(panelBefore, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 });
+    });
+
+    tabAfter.addEventListener('click', () => {
+      panelBefore.classList.add('hidden');
+      panelAfter.classList.remove('hidden');
+
+      tabAfter.classList.add('bg-white', 'text-emerald-800', 'border-b-2', 'border-emerald-600');
+      tabAfter.classList.remove('text-zinc-500');
+
+      tabBefore.classList.remove('bg-white', 'text-red-700', 'border-b-2', 'border-red-600');
+      tabBefore.classList.add('text-zinc-500');
+
+      modeTag.textContent = '[Sistem Digital]';
+      modeTag.className = 'font-bold text-emerald-800';
+
+      gsap.fromTo(panelAfter, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 });
+      animateNumbers();
+    });
+  }
+</script>

@@ -1,11 +1,10 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import WhatsAppButton from '../../components/WhatsAppButton.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import Icon from '../../components/Icon.astro';
-import { site } from '../../config/site';
-import { projects, type Project, getOtherProjects } from '../../data/projects';
-import { projectWaMessage } from '../../lib/wa';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import WhatsAppButton from "../../components/WhatsAppButton.astro";
+import ProjectShowcaseCard from "../../components/ProjectShowcaseCard.astro";
+import { site } from "../../config/site";
+import { projects, type Project, getOtherProjects } from "../../data/projects";
+import { projectWaMessage } from "../../lib/wa";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -23,22 +22,25 @@ const otherProjects = getOtherProjects(project.slug, 2);
 
 const blocks = [
   {
-    icon: 'warning' as const,
-    title: 'Masalah sebelumnya',
+    idx: "1",
+    label: "KENDALA AWAL",
+    title: "Masalah sebelumnya",
     text: project.problem,
-    tone: 'muted' as const,
+    badgeColor: "bg-red-50 text-red-800 border-red-200",
   },
   {
-    icon: 'wrench' as const,
-    title: 'Solusi yang kami buat',
+    idx: "2",
+    label: "SOLUSI AVRAL TECH",
+    title: "Solusi yang kami buat",
     text: project.solution,
-    tone: 'muted' as const,
+    badgeColor: "bg-blue-50 text-blue-800 border-blue-200",
   },
   {
-    icon: 'check-circle' as const,
-    title: 'Hasilnya',
+    idx: "3",
+    label: "HASIL NYATA",
+    title: "Hasilnya",
     text: project.result,
-    tone: 'brand' as const,
+    badgeColor: "bg-emerald-50 text-emerald-800 border-emerald-200",
   },
 ];
 ---
@@ -48,40 +50,68 @@ const blocks = [
   description={`${project.cardLine} Lihat contoh sistem ${project.businessType} yang dibuat ${site.brand}.`}
   image={`/images/thumb-${project.slug}.webp`}
 >
-  <!-- Kembali ke beranda -->
-  <div class="bg-surface pt-16">
-    <div class="container-page py-3">
+  <div
+    class="mx-auto w-full max-w-[90rem] border-x border-[#E2E2DC] bg-[#FBFBFA] pb-24 sm:pb-0"
+  >
+    <!-- Baris Navigasi Kembali (Responsif di Layar Kecil) -->
+    <div
+      class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm"
+    >
       <a
         href="/"
-        class="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-[16px] font-bold text-brand transition-colors hover:text-brand-ink hover:underline"
+        class="group inline-flex items-center gap-1.5 sm:gap-2 font-extrabold text-[#141416] hover:text-[#0B7D4E] transition-colors"
       >
-        <Icon name="arrow-left" size={20} />
+        <span class="text-base transition-transform group-hover:-translate-x-1"
+          >←</span
+        >
         <span>Kembali ke Beranda</span>
       </a>
-    </div>
-  </div>
 
-  <!-- Judul + video -->
-  <section class="bg-surface pb-14 sm:pb-16">
-    <div class="container-page">
-      <div class="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-        <span class="chip mb-3">
-          <Icon name={project.icon} size={16} />
-          <span>{project.businessType}</span>
-        </span>
-        <h1 class="text-display mb-3 text-ink">{project.title}</h1>
-        <p class="text-lead text-ink-soft">{project.tagline}</p>
+      <div
+        class="hidden sm:flex items-center gap-2 text-xs font-bold text-zinc-500 uppercase"
+      >
+        <span>Katalog</span>
+        <span class="text-zinc-300">/</span>
+        <span class="text-[#141416]">{project.businessType}</span>
       </div>
+    </div>
 
-      <div class="mx-auto max-w-[880px]">
-        <!-- Video demo, atau penggantinya kalau video belum tersedia -->
+    <!-- Header Judul Proyek -->
+    <section class="border-b border-[#E2E2DC] bg-white p-5 sm:p-10 lg:p-14">
+      <div class="max-w-4xl">
         <div
-          class="relative aspect-video w-full overflow-hidden rounded-card-lg bg-muted shadow-card"
+          class="project-hero-item mb-3 sm:mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs sm:text-sm font-extrabold text-emerald-900"
+        >
+          <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+          <span>{project.businessType}</span>
+        </div>
+
+        <h1
+          class="project-hero-item font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416] leading-tight"
+        >
+          {project.title}
+        </h1>
+
+        <p
+          class="project-hero-item mt-3 sm:mt-4 font-sans text-base sm:text-xl text-[#3F3F46] leading-relaxed font-medium"
+        >
+          {project.tagline}
+        </p>
+      </div>
+    </section>
+
+    <!-- Bagian Pemutar Video / Pratinjau Demo -->
+    <section class="border-b border-[#E2E2DC] bg-[#F7F7F4] p-4 sm:p-8 lg:p-14">
+      <div class="mx-auto max-w-5xl">
+        <!-- Wadah Video Bersih & Terang (Dengan Target Animasi GSAP) -->
+        <div
+          id="project-video-container"
+          class="relative aspect-video w-full overflow-hidden rounded-xl sm:rounded-2xl border-2 border-[#E2E2DC] bg-black shadow-xl"
         >
           {
             project.video ? (
               <video
-                class="h-full w-full bg-ink"
+                class="h-full w-full bg-black object-contain"
                 controls
                 playsinline
                 preload="metadata"
@@ -89,184 +119,333 @@ const blocks = [
                 data-track-video={project.slug}
               >
                 <source src={project.video.src} type="video/mp4" />
-                Browser Anda tidak mendukung pemutar video.{' '}
-                <a href={project.video.src} class="underline">
+                Browser Anda tidak mendukung pemutar video.{" "}
+                <a href={project.video.src} class="underline text-emerald-400">
                   Unduh videonya di sini
                 </a>
                 .
               </video>
             ) : (
-              <img
-                src={`/images/thumb-${project.slug}.webp`}
-                alt={`Tampilan sistem ${project.businessType} yang dibuat Avral Tech`}
-                width="1280"
-                height="720"
-                class="h-full w-full object-cover"
-                loading="lazy"
-                decoding="async"
-              />
-            )
-          }
-
-          {
-            !project.video && (
-              <div class="absolute inset-0 flex items-center justify-center bg-ink/45 p-5">
-                <div class="max-w-md rounded-card bg-card p-5 text-center shadow-card-hover sm:p-6">
-                  <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand">
-                    <Icon name="film" size={24} />
+              <div class="relative h-full w-full">
+                <img
+                  src={`/images/thumb-${project.slug}.webp`}
+                  alt={`Tampilan sistem ${project.businessType} yang dibuat Avral Tech`}
+                  width="1280"
+                  height="720"
+                  class="h-full w-full object-cover opacity-60"
+                  loading="lazy"
+                />
+                <div class="absolute inset-0 flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-xs">
+                  <div class="max-w-md rounded-2xl bg-white p-5 sm:p-6 text-center shadow-xl">
+                    <span class="inline-block h-3.5 w-3.5 rounded-full bg-amber-500 animate-dot-pulse mb-2" />
+                    <h2 class="font-sans text-lg sm:text-xl font-extrabold text-[#141416] mb-2">
+                      Video demo sedang disiapkan
+                    </h2>
+                    <p class="font-sans text-xs sm:text-sm text-[#3F3F46] leading-relaxed">
+                      Kami sedang menyiapkan video ringkas 1-2 menit. Kalau Anda
+                      ingin penjelasan sekarang, silakan langsung tanya lewat
+                      WhatsApp ya.
+                    </p>
                   </div>
-                  <p class="mb-1 text-[17px] font-bold text-ink">
-                    Video demo sedang disiapkan
-                  </p>
-                  <p class="text-[16px] leading-relaxed text-ink-soft">
-                    Kami sedang menyiapkan versi ringkas 1-2 menit. Kalau Anda mau
-                    penjelasan sekarang, langsung chat kami ya.
-                  </p>
                 </div>
               </div>
             )
           }
-
-          {/* Catatan "Data dummy" sengaja TIDAK ditempel sebagai elemen
-              HTML di atas pemutar.
-
-              Saat video diputar layar penuh, browser hanya merender
-              elemen <video> itu sendiri. Elemen lain di halaman, termasuk
-              label berposisi tetap, sama sekali tidak terlihat. Label
-              seperti itu juga tidak muncul di pemutar bawaan iPhone.
-
-              Karena itu labelnya dicetak langsung ke dalam berkas video
-              (lihat scripts/build-video.mjs). Dengan begitu label tetap
-              terlihat di mana pun video diputar, tidak bisa terpotong,
-              dan website ini tetap tanpa JavaScript. */}
         </div>
 
-        <p
-          class="mt-3 flex items-center justify-center gap-1.5 text-[16px] text-ink-soft"
+        <!-- Bar Keterangan Video -->
+        <div
+          class="mt-3 sm:mt-4 flex flex-wrap items-center justify-between text-xs sm:text-sm font-bold text-zinc-600 gap-2"
         >
-          <Icon name="film" size={18} class="shrink-0" />
-          <span>
-            {project.video
-              ? `Video demo, ${project.video.durationLabel}`
-              : 'Video demo 1-2 menit akan segera hadir'}
+          <div class="flex items-center gap-2">
+            <span class="text-emerald-700">●</span>
+            <span>
+              {
+                project.video
+                  ? `Video Demo Singkat (${project.video.durationLabel})`
+                  : "Video demo 1-2 menit akan segera hadir"
+              }
+            </span>
+          </div>
+          <span
+            class="bg-white border border-zinc-200 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-xs"
+          >
+            Bisa diputar di HP
           </span>
-        </p>
+        </div>
 
-        <!-- Catatan data contoh -->
-        <p
-          class="mt-4 flex items-start gap-2.5 rounded-card bg-brand-soft/60 p-4 text-[16px] leading-relaxed text-brand-ink"
+        <!-- Catatan Privasi / Data Fiktif -->
+        <div
+          class="mt-4 sm:mt-6 rounded-xl border border-zinc-200 bg-white p-3.5 sm:p-4 text-xs sm:text-sm leading-relaxed text-zinc-600 shadow-xs"
         >
-          <Icon name="info" size={20} class="mt-0.5 shrink-0" />
-          <span>{project.dummyDataNote}</span>
-        </p>
+          <strong class="text-[#141416]">Catatan Privasi:</strong>
+          {project.dummyDataNote}
+        </div>
       </div>
+    </section>
 
-      <!-- Masalah / Solusi / Hasil -->
+    <!-- Masalah, Solusi, dan Hasil: 3 Kolom Ramah Boomer -->
+    <section
+      id="project-blocks-section"
+      class="border-b border-[#E2E2DC] bg-white"
+    >
       <div
-        class="mx-auto mt-12 grid max-w-[1040px] grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-3 sm:gap-6"
+        class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E2DC]"
       >
         {
           blocks.map((block) => (
-            <div
-              class:list={[
-                'rounded-card-lg p-6 sm:p-7',
-                block.tone === 'brand' ? 'bg-brand-soft' : 'bg-muted',
-              ]}
-            >
-              <div
-                class:list={[
-                  'mb-4 flex h-12 w-12 items-center justify-center rounded-xl shadow-card',
-                  block.tone === 'brand' ? 'bg-card text-brand' : 'bg-card text-ink',
-                ]}
-              >
-                <Icon name={block.icon} size={26} />
+            <div class="project-block-item flex flex-col justify-between p-5 sm:p-8 lg:p-10">
+              <div>
+                <div class="flex items-center justify-between mb-2.5 sm:mb-3">
+                  <span class="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-[#141416] text-white text-xs font-bold">
+                    {block.idx}
+                  </span>
+                  <span
+                    class={`rounded-md border px-2 py-0.5 text-[11px] sm:text-xs font-bold ${block.badgeColor}`}
+                  >
+                    {block.label}
+                  </span>
+                </div>
+
+                <h2 class="font-sans text-xl sm:text-2xl font-black tracking-tight text-[#141416] mb-2 sm:mb-3">
+                  {block.title}
+                </h2>
+
+                <p class="font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+                  {block.text}
+                </p>
               </div>
-              <h2 class="text-h3 mb-2 text-ink">{block.title}</h2>
-              <p
-                class:list={[
-                  'leading-relaxed',
-                  block.tone === 'brand'
-                    ? 'font-semibold text-ink'
-                    : 'text-ink-soft',
-                ]}
-              >
-                {block.text}
-              </p>
+
+              <div class="mt-6 sm:mt-8 pt-3 sm:pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800">
+                ✓ Telah Diterapkan
+              </div>
             </div>
           ))
         }
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Modul & fitur yang dibangun (hanya tampil kalau ada) -->
-  {
-    project.modules.length > 0 && (
-      <section class="bg-card py-14 sm:py-16">
-        <div class="container-page">
-          <div class="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
-            <h2 class="section-title mb-2">Fitur & Modul yang Dibuat</h2>
-            <p class="text-lead text-ink-soft">
-              {project.modules.length} modul utama yang dibangun dalam sistem ini.
-            </p>
+    <!-- Modul & Fitur yang Dibangun (jika ada) -->
+    {
+      project.modules.length > 0 && (
+        <section
+          id="project-modules-section"
+          class="border-b border-[#E2E2DC] bg-[#FAF9F6]"
+        >
+          <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#EFEFEA] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-lg">
+                Fitur &amp; Modul yang Dibuat
+              </span>
+              <span class="text-zinc-400">·</span>
+              <span class="font-normal text-zinc-600">
+                {project.modules.length} modul utama dalam sistem ini
+              </span>
+            </div>
           </div>
 
-          <div class="mx-auto grid max-w-[920px] grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            {project.modules.map((mod, i) => (
-              <div class="flex gap-4 rounded-card-lg bg-muted p-5 shadow-card transition-shadow duration-200 hover:shadow-card-hover sm:p-6">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand text-[15px] font-bold text-white">
-                  {i + 1}
+          <div class="p-4 sm:p-8 lg:p-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              {project.modules.map((mod, i) => (
+                <div class="project-module-item rounded-xl border border-[#E2E2DC] bg-white p-4 sm:p-6 shadow-xs flex items-start gap-3 sm:gap-4 transition-all hover:border-emerald-500 hover:shadow-md">
+                  <span class="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 font-bold text-xs sm:text-sm text-emerald-800">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 class="font-sans text-base sm:text-lg font-bold text-[#141416] mb-1">
+                      {mod.title}
+                    </h3>
+                    <p class="font-sans text-xs sm:text-base leading-relaxed text-[#3F3F46]">
+                      {mod.description}
+                    </p>
+                  </div>
                 </div>
-                <div class="min-w-0">
-                  <h3 class="text-h3 mb-1 text-ink">{mod.title}</h3>
-                  <p class="leading-relaxed text-ink-soft">{mod.description}</p>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    )
-  }
+        </section>
+      )
+    }
 
-  <!-- Ajakan konsultasi -->
-  <section class="bg-muted py-14 sm:py-16">
-    <div class="container-page">
-      <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <h2 class="section-title mb-2">Usaha Anda mirip ini?</h2>
-        <p class="text-lead mb-7 text-ink-soft">
-          Ceritakan usaha Anda, kami bantu sesuai kebutuhan.
+    <!-- Ajakan Konsultasi Kontekstual -->
+    <section
+      class="border-b border-[#E2E2DC] bg-white py-12 px-4 sm:py-16 sm:px-10 text-center"
+    >
+      <div class="mx-auto max-w-2xl">
+        <span
+          class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full inline-block mb-2 sm:mb-3"
+        >
+          Konsultasi Mudah
+        </span>
+        <h2
+          class="font-sans text-2xl sm:text-4xl font-black tracking-tight text-[#141416] mb-2 sm:mb-3"
+        >
+          Usaha Anda mirip ini?
+        </h2>
+        <p
+          class="font-sans text-base sm:text-lg text-[#3F3F46] mb-6 sm:mb-8 leading-relaxed"
+        >
+          Ceritakan usaha Anda, kami bantu sesuaikan sistemnya dengan kebutuhan
+          Anda secara khusus.
         </p>
+
         <WhatsAppButton
           source="detail-cta"
           project={project.slug}
           message={projectWaMessage(project.title)}
           label="Usaha saya mirip ini, mau konsultasi"
-          class="w-full"
+          class="w-full sm:w-auto"
         />
-       
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Project lainnya -->
-  {
-    otherProjects.length > 0 && (
-      <section class="bg-card py-14 sm:py-16">
-        <div class="container-page">
-          <div class="mb-8">
-            <h2 class="text-h2 text-ink">Project lainnya</h2>
-            <p class="mt-1 text-ink-soft">
-              Solusi nyata yang sudah berjalan lancar di tempat usaha klien.
+    <!-- Contoh Proyek Lainnya -->
+    {
+      otherProjects.length > 0 && (
+        <section
+          id="project-related-section"
+          class="bg-[#F7F7F4] p-4 sm:p-8 lg:p-14"
+        >
+          <div class="mb-6 sm:mb-8">
+            <h2 class="text-xl sm:text-3xl font-black text-[#141416]">
+              Lihat Contoh Sistem Lainnya
+            </h2>
+            <p class="mt-1 text-xs sm:text-base text-zinc-600">
+              Sistem lain yang juga sudah kami bangun untuk pemilik usaha.
             </p>
           </div>
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
-            {otherProjects.map((other) => (
-              <ProjectCard project={other} size="compact" />
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-8">
+            {otherProjects.map((other, i) => (
+              <div class="project-related-item">
+                <ProjectShowcaseCard project={other} index={i} />
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-    )
-  }
+        </section>
+      )
+    }
+  </div>
 </BaseLayout>
+
+<!-- Script GSAP Khusus Halaman Detail Proyek -->
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const initProjectGSAP = () => {
+    // 1. Hero Reveal: Title, Badge, and Tagline
+    const heroItems = document.querySelectorAll(".project-hero-item");
+    if (heroItems.length > 0) {
+      gsap.fromTo(
+        heroItems,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power3.out",
+          delay: 0.1,
+        },
+      );
+    }
+
+    // 2. Video Player Entrance
+    const videoContainer = document.getElementById("project-video-container");
+    if (videoContainer) {
+      gsap.fromTo(
+        videoContainer,
+        { scale: 0.96, opacity: 0, y: 25 },
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power2.out",
+          delay: 0.25,
+        },
+      );
+    }
+
+    // 3. 3 Blocks (Masalah, Solusi, Hasil) Stagger on Scroll
+    const blockItems = document.querySelectorAll(".project-block-item");
+    if (blockItems.length > 0) {
+      gsap.fromTo(
+        blockItems,
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#project-blocks-section",
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }
+
+    // 4. Modul List Stagger on Scroll
+    const moduleItems = document.querySelectorAll(".project-module-item");
+    if (moduleItems.length > 0) {
+      gsap.fromTo(
+        moduleItems,
+        { y: 30, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#project-modules-section",
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }
+
+    // 5. Related Projects Stagger
+    const relatedItems = document.querySelectorAll(".project-related-item");
+    if (relatedItems.length > 0) {
+      gsap.fromTo(
+        relatedItems,
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          stagger: 0.15,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#project-related-section",
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    }
+
+    ScrollTrigger.refresh();
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 350);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initProjectGSAP);
+  } else {
+    initProjectGSAP();
+  }
+
+  window.addEventListener("load", () => {
+    ScrollTrigger.refresh();
+  });
+</script>

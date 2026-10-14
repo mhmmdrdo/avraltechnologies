@@ -1,288 +1,755 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import FeatureCard from '../components/FeatureCard.astro';
-import Icon from '../components/Icon.astro';
+import LiveSystemPreview from '../components/LiveSystemPreview.astro';
+import ProjectShowcaseHorizontal from '../components/ProjectShowcaseHorizontal.astro';
 import { site } from '../config/site';
 import { projects, DUMMY_DATA_NOTE } from '../data/projects';
+import { sectors } from '../data/sectors';
+import { transformations } from '../data/values';
 import { team, teamIntro } from '../data/team';
-
-const benefits = [
-  {
-    icon: 'clock' as const,
-    title: 'Hemat waktu',
-    description:
-      'Tidak perlu lagi catat dua kali atau menghitung manual setiap tutup toko.',
-  },
-  {
-    icon: 'shield-check' as const,
-    title: 'Data tidak salah atau hilang',
-    description:
-      'Semua tercatat rapi dan aman, mudah dicari kapan saja Anda butuhkan.',
-  },
-  {
-    icon: 'smartphone' as const,
-    title: 'Bisa dipantau dari HP',
-    description:
-      'Lihat penjualan dan stok hari ini, di mana pun Anda sedang berada.',
-  },
-];
-
-const businessTypes = [
-  {
-    icon: 'storefront' as const,
-    title: 'Toko dan UMKM',
-    description: 'Catat stok, kasir, dan laporan harian tanpa ribet.',
-  },
-  {
-    icon: 'medical' as const,
-    title: 'Klinik',
-    description: 'Daftar pasien, riwayat berobat, dan antrean tertib.',
-  },
-  {
-    icon: 'users' as const,
-    title: 'Koperasi',
-    description: 'Catatan simpan pinjam dan saldo anggota selalu rapi.',
-  },
-];
 
 const steps = [
   {
-    icon: 'chat' as const,
+    idx: '01',
     title: 'Ceritakan usaha Anda lewat WhatsApp',
-    description:
-      'Cukup kirim pesan singkat tentang kendala pencatatan yang Anda alami saat ini.',
+    description: 'Cukup kirim pesan singkat tentang kendala pencatatan yang Anda alami saat ini.',
+    tag: 'Langkah Pertama',
   },
   {
-    icon: 'layout' as const,
+    idx: '02',
     title: 'Kami siapkan contoh yang sesuai kebutuhan',
-    description:
-      'Kami buatkan simulasi tampilan sederhana yang langsung bisa Anda coba dan nilai sendiri.',
+    description: 'Kami buatkan simulasi tampilan sederhana yang langsung bisa Anda coba dan nilai sendiri.',
+    tag: 'Langkah Kedua',
   },
   {
-    icon: 'support' as const,
+    idx: '03',
     title: 'Sistem dipakai dan kami dampingi sampai lancar',
-    description:
-      'Kami ajarkan pelan-pelan sampai Anda dan karyawan terbiasa menggunakannya tanpa bingung.',
+    description: 'Kami ajarkan pelan-pelan sampai Anda dan karyawan terbiasa menggunakannya tanpa bingung.',
+    tag: 'Langkah Ketiga',
   },
 ];
+
+const whatsappHref = `https://wa.me/${site.whatsapp}`;
 ---
 
 <BaseLayout
   title={`${site.brand} - Sistem Digital untuk Pemilik Usaha`}
   description="Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai: catat stok, kasir, dan laporan harian bisa dipantau dari HP. Gratis konsultasi lewat WhatsApp."
 >
-  <!-- ============ 1. HERO ============ -->
-  <section class="bg-card pt-16">
-    <div class="container-page py-14 sm:py-20">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <!-- Teks -->
-        <div class="lg:col-span-7">
-          <span
-            class="mb-5 inline-flex items-center gap-2 rounded-full bg-brand-soft px-4 py-2 text-[16px] font-bold text-brand-ink"
-          >
-            <Icon name="sparkle" size={17} />
-            <span>Solusi Terpercaya untuk Pemilik Usaha</span>
+  <!-- Kontainer Utama: Berlatar Hangat, Bersih, dan Berstruktur Rapi -->
+  <div class="mx-auto w-full max-w-[90rem] border-x border-[#E2E2DC] bg-[#FBFBFA]">
+    
+    <!-- =========================================================================
+         BAGIAN 1: HERO (Teks Besar, Ramah Mata, dan Pratinjau Interaktif)
+         ========================================================================= -->
+    <section class="relative border-b border-[#E2E2DC] bg-[#FBFBFA]">
+      <!-- Sub-bar Status Atas -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm text-zinc-600">
+        <div class="flex items-center gap-2">
+          <span class="relative flex h-2.5 w-2.5 shrink-0">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-600"></span>
           </span>
-
-          <h1 class="text-display mb-5 text-ink">
-            Masih catat stok dan penjualan <span class="text-brand">di buku</span>?
-          </h1>
-
-          <p class="text-lead mb-7 max-w-xl text-ink-soft">
-            Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai, supaya
-            Anda tahu untung rugi setiap hari.
-          </p>
-
-          <div class="flex flex-col items-start gap-3">
-            <WhatsAppButton source="hero" />
-
-            {/* Pengunjung datang dari iklan Meta dan sering tidak tahu
-                ada contoh sistem di bawah. Tombol ini langsung
-                menurunkan mereka ke bagian galeri project. */}
-            <a
-              href="#sistem-yang-kami-kerjakan"
-              class="btn btn-outline w-full sm:w-auto"
-            >
-              <span>Lihat Contoh Sistem</span>
-              <Icon name="arrow-down" size={20} class="shrink-0" />
-            </a>
-
-            <p
-              class="flex items-center gap-2 text-[16px] text-ink-soft"
-            >
-              
-              
-            </p>
-          </div>
+          <span class="font-extrabold text-[#141416] tracking-tight">
+            Solusi Terpercaya untuk Pemilik Usaha
+          </span>
         </div>
+        
+      </div>
 
-        <!-- Pratinjau tampilan sistem -->
-        <div class="lg:col-span-5">
-          <div
-            class="flex flex-col justify-between gap-4 rounded-card-lg border border-line bg-card-soft p-5 shadow-card sm:p-6"
-          >
-            <div
-              class="flex items-center justify-between rounded-xl bg-card px-4 py-2.5 shadow-card"
-            >
-              <div class="flex items-center gap-2">
-                <span class="h-3 w-3 rounded-full bg-wa" aria-hidden="true"></span>
-                <span class="text-[16px] font-semibold text-ink">Sistem Aktif</span>
-              </div>
-              <span class="text-[16px] text-ink-soft">Hari Ini</span>
+      <!-- Grid Hero Asimetris (7 Kolom Kiri, 5 Kolom Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E2DC]">
+        
+        <!-- Kolom Kiri: Teks Pembuka & CTA WhatsApp (7 Kolom) -->
+        <div class="lg:col-span-7 flex flex-col justify-between p-4 sm:p-8 lg:p-14">
+          <div>
+           
+
+            <!-- Judul Utama (Responsif di Semua Ukuran Layar HP) -->
+            <div class="mb-4 sm:mb-6">
+              <h1 class="gsap-hero-reveal font-sans text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#141416] leading-[1.15]">
+                Masih catat stok dan penjualan <span class="relative inline-block align-baseline translate-y-[0.11em] [clip-path:inset(-0.15em_0_-0.15em_0)] min-w-[3.6ch] sm:min-w-[4ch]"><span id="hero-rotating-text" class="inline-block text-[#0B7D4E]">di buku</span></span>?
+              </h1>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
-              <div class="rounded-xl bg-card p-3.5 shadow-card">
-                <p class="mb-0.5 text-[16px] text-ink-soft">Penjualan</p>
-                <p class="whitespace-nowrap text-[16px] font-bold text-ink sm:text-[18px]">
-                  Rp 2.450.000
-                </p>
-              </div>
-              <div class="rounded-xl bg-card p-3.5 shadow-card">
-                <p class="mb-0.5 text-[16px] text-ink-soft">Untung Bersih</p>
-                <p class="whitespace-nowrap text-[16px] font-bold text-wa sm:text-[18px]">
-                  Rp 420.000
-                </p>
-              </div>
-              <div
-                class="col-span-2 flex items-center justify-between gap-3 rounded-xl bg-brand-soft p-3"
+            <!-- Subheadline Ramah & Menenangkan -->
+            <p class="gsap-hero-reveal font-sans text-base sm:text-xl text-[#3F3F46] leading-relaxed max-w-2xl font-medium">
+              Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai, supaya Anda tahu untung rugi setiap hari.
+            </p>
+          </div>
+
+          <!-- Baris Tombol Aksi -->
+          <div class="gsap-hero-reveal mt-6 sm:mt-10 pt-5 sm:pt-8 border-t border-[#E2E2DC]">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <!-- Tombol Utama: Hijau WhatsApp Besar -->
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa
+                data-wa-source="hero-primary"
+                class="btn-wa-hero text-center text-base sm:text-lg"
               >
-                <span class="text-[16px] font-medium text-brand-ink"
-                  >Stok Tersisa</span
-                >
-                <span class="text-[16px] font-bold text-brand-ink">Aman</span>
-              </div>
+                <svg class="h-6 w-6 shrink-0 fill-current" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                <span>Konsultasi lewat WhatsApp</span>
+                <span class="text-xl">→</span>
+              </a>
+
+              <!-- Tombol Sekunder: Gulir ke Contoh Sistem -->
+              <a
+                href="#sistem-yang-kami-kerjakan"
+                class="btn-secondary-clean text-center text-sm sm:text-base"
+              >
+                <span>Lihat Contoh Sistem</span>
+                <span class="text-zinc-400">↓</span>
+              </a>
             </div>
 
-            <p class="text-center text-[16px] font-medium text-ink-soft">
-              Contoh tampilan yang bisa Anda pantau sendiri
+            <!-- Keterangan Transparansi Biaya & Domain (Ramah Pemilik Usaha) -->
+            
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Pratinjau Interaktif Sebelum vs Sesudah (5 Kolom) -->
+        <div class="lg:col-span-5 flex flex-col justify-center bg-[#F7F7F4]/60 p-4 sm:p-8 lg:p-10">
+          <div class="w-full">
+            <LiveSystemPreview />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 2: COCOK UNTUK USAHA ANDA (Fleksibel: Toko, FnB, Klinik, Koperasi, Organisasi + Custom)
+         ========================================================================= -->
+    <section id="solusi" class="scroll-mt-16 bg-[#FBFBFA]">
+      
+      <!-- Sub-grid A Header Bar -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#1E4E8C] text-xs font-bold text-white shrink-0">1</span>
+          <span class="text-sm sm:text-lg">Cocok untuk usaha Anda</span>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-bold text-zinc-500">
+          Disesuaikan dengan Alur Usaha Nyata Anda
+        </span>
+      </div>
+
+      <!-- Pengantar Sektor Usaha -->
+      <div class="p-4 sm:p-8 lg:p-10 border-b border-[#E2E2DC] bg-white">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-900 bg-blue-50 px-2.5 py-1 rounded-md inline-block">
+            Sektor yang Biasa Kami Bantu
+          </span>
+          <h2 class="mt-2 font-sans text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#141416]">
+            Sistem untuk berbagai alur usaha
+          </h2>
+          <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+            Setiap jenis usaha punya kebiasaan kerja yang berbeda. Kami sesuaikan sistem agar cocok dengan operasional nyata Anda tanpa memaksa Anda mengubah cara kerja.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grid Modular Sektor Usaha (Responsif & Fleksibel untuk Penambahan Sektor) -->
+      <div class="gsap-card-group grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 gap-px bg-[#E2E2DC] border-b border-[#E2E2DC]">
+        {
+          sectors.map((item) => (
+            <div class="gsap-card-item group relative flex flex-col justify-between p-5 sm:p-7 lg:p-8 bg-white transition-all duration-200 hover:bg-[#FAF9F5]">
+              <div>
+                <!-- Bar Atas Kartu: Ikon Representatif & Badge -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="flex items-center gap-2.5">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-[#141416] group-hover:bg-[#0B7D4E] group-hover:text-white transition-colors">
+                      {item.icon === 'shop' && (
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                      )}
+                      {item.icon === 'coffee' && (
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z" />
+                        </svg>
+                      )}
+                      {item.icon === 'clinic' && (
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m-3-3h6" />
+                        </svg>
+                      )}
+                      {item.icon === 'users' && (
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                      )}
+                      {item.icon === 'building' && (
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                      )}
+                    </div>
+                    <span class="text-xs font-bold text-zinc-400">
+                      Sektor #{item.idx}
+                    </span>
+                  </div>
+                  <span class={`rounded-md border px-2 py-0.5 text-xs font-extrabold ${item.badgeStyle}`}>
+                    {item.badge}
+                  </span>
+                </div>
+
+                <h3 class="font-sans text-xl sm:text-2xl font-black tracking-tight text-[#141416]">
+                  {item.title}
+                </h3>
+
+                <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+                  {item.description}
+                </p>
+
+                <!-- Fitur Khas Sektor Ini -->
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {item.features.map((feature) => (
+                    <span class="rounded bg-[#F4F4EE] px-2 py-1 text-xs font-semibold text-zinc-700">
+                      {feature}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mt-6 pt-3.5 border-t border-[#E2E2DC] flex items-center justify-between text-xs font-bold text-emerald-800">
+                
+                <span>✓ Alur Kerja Disesuaikan</span>
+              </div>
+            </div>
+          ))
+        }
+
+        <!-- Kartu Khusus ke-6: Usaha Lainnya (Catch-All Card yang Ramah & Mengundang) -->
+        <div class="gsap-card-item group relative flex flex-col justify-between p-5 sm:p-7 lg:p-8 bg-[#F0F8F4] border-2 border-dashed border-emerald-300 transition-all duration-200 hover:bg-[#E8F5ED]">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">
+                  Kustom / Khusus
+                </span>
+              </div>
+              <span class="rounded-md bg-emerald-200/70 border border-emerald-300 px-2 py-0.5 text-xs font-extrabold text-emerald-900">
+                Semua Bidang Usaha
+              </span>
+            </div>
+
+            <h3 class="font-sans text-xl sm:text-2xl font-black tracking-tight text-[#141416]">
+              Punya jenis usaha lainnya?
+            </h3>
+
+            <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+              Bengkel, Salon, Laundry, Distributor, Ekspedisi, atau Usaha Keluarga. Sistem kami dirancang fleksibel mengikuti alur kerja unik Anda tanpa proses berbelit-belit.
             </p>
+
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="rounded bg-white/80 border border-emerald-200 px-2 py-1 text-xs font-semibold text-emerald-900">Bengkel &amp; Servis</span>
+              <span class="rounded bg-white/80 border border-emerald-200 px-2 py-1 text-xs font-semibold text-emerald-900">Distribusi &amp; Agen</span>
+              <span class="rounded bg-white/80 border border-emerald-200 px-2 py-1 text-xs font-semibold text-emerald-900">Laundry &amp; Jasa</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3.5 border-t border-emerald-200">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0B7D4E] hover:bg-[#08613C] px-4 py-2.5 text-sm font-extrabold text-white transition-all shadow-xs"
+            >
+              <span>Konsultasi Alur Usaha Saya</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ 2. COCOK UNTUK USAHA ANDA ============ -->
-  <section class="bg-band py-14 sm:py-20">
-    <div class="container-page">
-      <h2 class="section-title mb-10 text-center sm:mb-12">Cocok untuk usaha Anda</h2>
-      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 2B: APA YANG ANDA DAPATKAN (Transformasi Hasil Nyata: Dulu vs Sekarang)
+         Latar Hangat Berbeda (#F4F4EE), Angka Metrik Besar & Format Transformasi
+         ========================================================================= -->
+    <section id="manfaat" class="scroll-mt-16 bg-[#F4F4EE] border-b border-[#E2E2DC]">
+      
+      <!-- Sub-grid B Header Bar -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#EFEFE8] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#0B7D4E] text-xs font-bold text-white shrink-0">2</span>
+          <span class="text-sm sm:text-lg">Apa yang Anda dapatkan</span>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full">
+          3 Transformasi Nyata Setiap Hari
+        </span>
+      </div>
+
+      <!-- Pengantar Transformasi Nilai -->
+      <div class="p-4 sm:p-8 lg:p-10 border-b border-[#E2E2DC] bg-white">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
+            Bukti Hasil Nyata, Bukan Janji Manis
+          </span>
+          <h2 class="mt-2 font-sans text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#141416]">
+            3 hal yang langsung berubah di usaha Anda
+          </h2>
+          <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+            Bukan sekadar aplikasi rumit — ini kenyamanan, kepastian angka, dan ketenangan pikiran yang langsung Anda rasakan sejak hari pertama sistem digunakan.
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Metrik Transformasi (Format Kontras Dulu vs Sekarang) -->
+      <div class="gsap-card-group grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E2DC]">
         {
-          businessTypes.map((item) => (
-            <div class="card flex flex-col items-center p-7 text-center sm:p-8">
-              <div class="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                <Icon name={item.icon} size={32} />
+          transformations.map((item) => (
+            <div class="gsap-card-item flex flex-col justify-between p-5 sm:p-8 lg:p-10 bg-white transition-all duration-200 hover:bg-[#FAF9F5]">
+              <div>
+                <!-- Blok Metrik Besar di Atas Kartu (Mata Langsung Menangkap Hasil) -->
+                <div class="rounded-xl border border-zinc-200 bg-[#F9F9F7] p-4 sm:p-5 mb-5">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-zinc-500 mb-1">
+                    <span>{item.category}</span>
+                    <span class="text-zinc-400">#{item.idx}</span>
+                  </div>
+                  <div class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#0B7D4E]">
+                    {item.metricNumber}
+                  </div>
+                  <div class="mt-1 text-xs sm:text-sm font-bold text-zinc-600">
+                    {item.metricLabel}
+                  </div>
+                </div>
+
+                <h3 class="font-sans text-xl sm:text-2xl font-black tracking-tight text-[#141416]">
+                  {item.title}
+                </h3>
+
+                <!-- Kotak Perbandingan: Dulu vs Sekarang -->
+                <div class="mt-4 space-y-2.5 text-xs sm:text-sm">
+                  <!-- Dulu (Masalah Lama) -->
+                  <div class="rounded-lg border border-red-200 bg-red-50/70 p-3 text-red-950 flex items-start gap-2">
+                    <span class="font-bold text-red-700 shrink-0">✕ Dulu:</span>
+                    <span class="leading-relaxed">{item.dulu}</span>
+                  </div>
+
+                  <!-- Sekarang (Solusi Sistem) -->
+                  <div class="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-emerald-950 flex items-start gap-2">
+                    <span class="font-bold text-emerald-700 shrink-0">✓ Sekarang:</span>
+                    <span class="leading-relaxed font-medium">{item.sekarang}</span>
+                  </div>
+                </div>
               </div>
-              <h3 class="text-h3 mb-2 text-ink">{item.title}</h3>
-              <p class="text-lead text-ink-soft">{item.description}</p>
+
+              <!-- Indikator Dampak Positif -->
+              <div class="mt-6 pt-4 border-t border-[#E2E2DC] flex items-center justify-between text-xs font-bold text-emerald-800">
+                <span>Manfaat Nyata</span>
+                <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900 font-extrabold">
+                  {item.impactBadge}
+                </span>
+              </div>
             </div>
           ))
         }
       </div>
-    </div>
-  </section>
 
-  <!-- ============ 3. APA YANG ANDA DAPATKAN ============ -->
-  <section class="bg-card py-14 sm:py-20">
-    <div class="container-page">
-      <h2 class="section-title mb-10 text-center sm:mb-12">
-        Apa yang Anda dapatkan
-      </h2>
-      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
-        {
-          benefits.map((item) => (
-            <div class="rounded-card bg-card-soft p-7 shadow-card sm:p-8">
-              <FeatureCard
-                icon={item.icon}
-                title={item.title}
-                description={item.description}
-              />
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 3: SISTEM YANG SUDAH KAMI KERJAKAN (Showcase Horisontal Auto-Scroll)
+         Otomatis Bergerak Horisontal, Jeda Saat Disentuh/Hover, dan Tombol Geser
+         ========================================================================= -->
+    <section
+      id="sistem-yang-kami-kerjakan"
+      tabindex="-1"
+      class="scroll-mt-16 bg-[#F7F7F4] border-b border-[#E2E2DC] focus:outline-none"
+    >
+      <!-- Sub-bar Judul Bagian -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#EFEFEA] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#0B7D4E] shrink-0"></span>
+          <span class="text-sm sm:text-lg">Katalog Contoh Sistem Nyata</span>
+        </div>
+        <span class="text-xs font-bold text-zinc-600 bg-white px-2.5 py-0.5 rounded-full border border-zinc-200">
+          {projects.length} Sistem Tersedia
+        </span>
+      </div>
+
+      <!-- Judul & Pengantar -->
+      <div class="p-4 sm:p-8 lg:p-14 border-b border-[#E2E2DC] bg-white">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
+            Bukti Kredibilitas Avral Tech
+          </span>
+          <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
+            Sistem yang sudah kami kerjakan
+          </h2>
+          <p class="mt-2.5 sm:mt-4 font-sans text-sm sm:text-lg leading-relaxed text-[#3F3F46]">
+            Contoh sistem operasional yang telah membantu memangkas pekerjaan rutin setiap hari.
+          </p>
+        </div>
+      </div>
+
+      <!-- Showcase Horisontal dengan Auto-Scroll Mulus -->
+      <ProjectShowcaseHorizontal projects={projects} />
+
+      <!-- Catatan Data Contoh / Privasi (Format Terbaca Jelas) -->
+      <div class="px-4 py-6 sm:px-8 lg:px-14 bg-white border-t border-[#E2E2DC]">
+        <div class="rounded-xl border border-zinc-200 bg-[#FBFBFA] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-zinc-600 shadow-xs flex items-start gap-2.5">
+          <span class="text-base text-emerald-700 font-bold shrink-0">ℹ</span>
+          <div>
+            <strong class="text-[#141416]">Catatan Privasi:</strong> {DUMMY_DATA_NOTE}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 4: BAGAIMANA CARANYA (2-Kolom Sticky dengan Animasi Garis Alur GSAP)
+         ========================================================================= -->
+    <section id="cara-kerja" class="scroll-mt-16 bg-[#FBFBFA] border-b border-[#E2E2DC]">
+      
+      <!-- Sub-bar Judul -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#141416] text-xs font-bold text-white shrink-0">3</span>
+          <span class="text-sm sm:text-lg">Proses Sangat Mudah</span>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-bold text-zinc-500">
+          Tanpa Proses Berbelit-belit
+        </span>
+      </div>
+
+      <!-- 2 Kolom: Kolom Kiri Sticky, Kolom Kanan Kartu Bertahap -->
+      <div id="workflow-container" class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E2DC]">
+        
+        <!-- Kolom Kiri: Sticky HANYA pada Layar Besar (lg:sticky), Normal pada Mobile -->
+        <div class="p-5 sm:p-8 lg:col-span-5 lg:p-14">
+          <div class="lg:sticky lg:top-28 lg:self-start">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
+              Hanya 3 Langkah Sederhana
+            </span>
+
+            <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
+              Bagaimana caranya
+            </h2>
+
+            <p class="mt-3 sm:mt-4 font-sans text-base sm:text-xl leading-relaxed text-[#3F3F46]">
+              Hanya 3 langkah sederhana, tanpa proses berbelit-belit.
+            </p>
+
+            <div class="mt-6 sm:mt-8 rounded-xl border-2 border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
+              <strong class="block text-emerald-950 text-sm sm:text-base mb-1">
+                Jaminan Pendampingan Avral Tech:
+              </strong>
+              <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
+                Kami ajarkan pelan-pelan sampai Anda dan karyawan terbiasa menggunakannya tanpa bingung.
+              </p>
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+          </div>
+        </div>
 
-  <!-- ============ 4. GALERI SHOWCASE ============ -->
-  <section
-    id="sistem-yang-kami-kerjakan"
-    tabindex="-1"
-    class="scroll-mt-16 bg-band py-14 focus:outline-none sm:py-20"
-  >
-    <div class="container-page">
-      <div class="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
-        <h2 class="section-title mb-3">Sistem yang sudah kami kerjakan</h2>
-        <p class="text-lead text-ink-soft">
-          Contoh nyata yang telah membantu memangkas pekerjaan rutin setiap hari.
-        </p>
+        <!-- Kolom Kanan: 3 Kartu Langkah dengan Garis Indikator -->
+        <div class="relative divide-y divide-[#E2E2DC] lg:col-span-7 bg-white">
+          <!-- Garis Progres Vertikal GSAP -->
+          <div
+            id="workflow-progress-line"
+            class="hidden lg:block absolute left-0 top-0 w-1.5 h-full bg-[#0B7D4E] origin-top z-10"
+          ></div>
+
+          {
+            steps.map((step) => (
+              <div class="process-step-item p-5 sm:p-8 lg:p-12 transition-all duration-300 hover:bg-[#FAF9F5]">
+                <div class="flex items-center justify-between mb-2 sm:mb-3">
+                  <span class="text-3xl sm:text-5xl font-black tracking-tight text-[#0B7D4E]">
+                    {step.idx}
+                  </span>
+                  <span class="rounded-full bg-zinc-100 border border-zinc-200 px-3 py-0.5 text-xs font-bold text-zinc-700">
+                    {step.tag}
+                  </span>
+                </div>
+
+                <h3 class="font-sans text-xl sm:text-3xl font-black tracking-tight text-[#141416]">
+                  {step.title}
+                </h3>
+
+                <p class="mt-2 sm:mt-3 font-sans text-sm sm:text-lg leading-relaxed text-[#3F3F46]">
+                  {step.description}
+                </p>
+
+                <div class="mt-4 flex items-center gap-1.5 text-xs font-bold text-emerald-700">
+                  <span>✓ Pendampingan Langsung</span>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 4B: TRANSPARANSI BIAYA & INVESTASI SISTEM (Lead Qualification)
+         Menegaskan Range Biaya Mulai 3 Juta, Sistem Sekali Bayar & Skema DP 30%
+         ========================================================================= -->
+    <section id="biaya" class="scroll-mt-16 bg-[#FBFBFA] border-b border-[#E2E2DC]">
+      
+      <!-- Sub-bar Judul Bagian -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#0B7D4E] text-xs font-bold text-white shrink-0">4</span>
+          <span class="text-sm sm:text-lg">Transparansi Biaya &amp; Investasi</span>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full">
+          Jelas di Awal Tanpa Biaya Tersembunyi
+        </span>
       </div>
 
-      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
-        {projects.map((project) => <ProjectCard project={project} />)}
+      <!-- Header & Penjelasan Nilai -->
+      <div class="p-5 sm:p-10 lg:p-14 border-b border-[#E2E2DC] bg-white">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
+            Investasi Masuk Akal untuk Pemilik Usaha
+          </span>
+          <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
+            Berapa perkiraan biaya pembuatannya?
+          </h2>
+          <p class="mt-3 font-sans text-sm sm:text-lg leading-relaxed text-[#3F3F46]">
+            Biaya pembuatan sistem di Avral Tech bersifat <strong>harga fiks mulai Rp 3.000.000</strong> dan sudah <strong>termasuk domain &amp; hosting aktif selama 1 tahun pertama</strong>. Sistem menjadi hak milik usaha Anda seutuhnya tanpa biaya langganan aplikasi bulanan.
+          </p>
+        </div>
       </div>
 
-      <!-- Catatan data contoh -->
-      <p
-        class="mx-auto mt-8 flex max-w-3xl items-start gap-2.5 rounded-card bg-card p-4 text-[16px] leading-relaxed text-ink-soft sm:p-5"
-      >
-        <Icon name="info" size={20} class="mt-0.5 shrink-0 text-brand" />
-        <span>{DUMMY_DATA_NOTE}</span>
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ 5. CARANYA MUDAH ============ -->
-  <section class="bg-card py-14 sm:py-20">
-    <div class="container-page">
-      <div class="mx-auto mb-12 max-w-xl text-center sm:mb-14">
-        <h2 class="section-title mb-3">Bagaimana caranya</h2>
-        <p class="text-lead text-ink-soft">
-          Hanya 3 langkah sederhana, tanpa proses berbelit-belit.
-        </p>
-      </div>
-      <div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-8">
-        {
-          steps.map((step, index) => (
-            <div class="relative rounded-card bg-muted p-7 sm:p-8">
-              <span class="mb-4 block text-[36px] font-extrabold leading-none text-brand">
-                0{index + 1}
-              </span>
-              <FeatureCard
-                icon={step.icon}
-                title={step.title}
-                description={step.description}
-                boxed={false}
-              />
+      <!-- 3 Kartu Rincian Investasi & Skema Pembayaran -->
+      <div class="gsap-card-group grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E2DC] bg-white border-b border-[#E2E2DC]">
+        
+        <!-- Kartu 1: Patokan Biaya Riil -->
+        <div class="gsap-card-item p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Perkiraan Biaya</span>
+              <span class="rounded bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-xs font-extrabold">Harga Fiks</span>
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
 
+            <div class="text-2xl sm:text-3xl font-black text-[#0B7D4E]">
+              Mulai Rp 3 Juta
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
+              Harga bergantung pada fitur dan kompleksitas sistem
+            </div>
+
+            <p class="mt-4 text-xs sm:text-sm leading-relaxed text-[#3F3F46]">
+              Besaran biaya disesuaikan dengan kebutuhan fitur usaha Anda. Biaya fiks disepakati tertulis di awal.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+            <span>✓ Bebas Biaya Aplikasi Bulanan</span>
+          </div>
+        </div>
+
+        <!-- Kartu 2: Skema Pembayaran Aman (DP 30%) -->
+        <div class="gsap-card-item p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-[#FAF9F5]">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Skema Pembayaran</span>
+              <span class="rounded bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 text-xs font-extrabold">Aman Bertahap</span>
+            </div>
+
+            <div class="text-2xl sm:text-3xl font-black text-[#141416]">
+              DP 30% di Awal
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
+              Pelunasan setelah sistem siap dipakai
+            </div>
+
+            <p class="mt-4 text-xs sm:text-sm leading-relaxed text-[#3F3F46]">
+              Setelah fitur disepakati, Anda cukup membayar DP 30% sebagai tanda jadi pengerjaan. Sisa pembayaran baru dilunasi setelah sistem diuji dan Anda merasa cocok.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-blue-800 flex items-center gap-1.5">
+            <span>✓ Rasa Aman untuk Anda</span>
+          </div>
+        </div>
+
+        <!-- Kartu 3: Layanan Lengkap Termasuk Domain & Hosting -->
+        <div class="gsap-card-item p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Paket All-in-One</span>
+              <span class="rounded bg-zinc-100 text-zinc-800 px-2 py-0.5 text-xs font-extrabold">Tahun Pertama</span>
+            </div>
+
+            <div class="text-2xl sm:text-3xl font-black text-[#141416]">
+              Termasuk Domain &amp; Server
+            </div>
+            <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
+              Gratis 1 Tahun Pertama
+            </div>
+
+            <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[#3F3F46]">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-700 font-bold shrink-0">✓</span>
+                <span><strong>Gratis Domain &amp; Hosting 1 Tahun</strong> (langsung online &amp; siap pakai)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-700 font-bold shrink-0">✓</span>
+                <span>Sistem web &amp; mobile (bisa dipantau dari HP kasir dan HP pribadi)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-700 font-bold shrink-0">✓</span>
+                <span>Pelatihan langsung sampai Anda dan karyawan lancar memakainya</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-700 font-bold shrink-0">✓</span>
+                <span>Garansi bantuan jika ada kendala saat pemakaian operasional</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800 flex items-center gap-1.5">
+            <span>✓ Siap Dampingi Pemilik Usaha</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Penjelasan Transparan Domain & Hosting Tahun Kedua -->
  
 
-  <!-- ============ 7. AJAKAN AKHIR ============ -->
-  <section class="bg-card py-16 sm:py-24">
-    <div class="container-page">
-      <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <h2 class="section-title mb-4">Belum menemukan yang cocok?</h2>
-        <p class="text-lead mb-7 text-ink-soft">
-          Ceritakan usaha Anda, kami buatkan sesuai kebutuhan Anda secara khusus.
-        </p>
-        <WhatsAppButton
-          source="final-cta"
-          label="Konsultasi Gratis lewat WhatsApp"
-          class="mb-4"
-        />
-        <p class="text-[16px] text-ink-soft">
-          Tanpa biaya pendaftaran, tanpa paksaan membeli.
-        </p>
+      <!-- Bar Aksi Konsultasi Biaya -->
+      <div class="p-6 sm:p-8 bg-[#F7F7F4] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <h3 class="font-bold text-base sm:text-lg text-[#141416]">Mau tahu perkiraan biaya untuk usaha Anda?</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 mt-0.5">Ceritakan fitur apa saja yang Anda perlukan, kami hitungkan estimasi anggarannya secara transparan.</p>
+        </div>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#0B7D4E] hover:bg-[#08613C] px-5 py-3 text-sm sm:text-base font-extrabold text-white transition-all shadow-sm"
+        >
+          <span>Tanya Estimasi Biaya di WhatsApp</span>
+          <span>→</span>
+        </a>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
+
+    <!-- =========================================================================
+         BAGIAN 5: TENTANG KAMI (Sentuhan Kehangatan & Trust Manusiawi)
+         ========================================================================= -->
+    <section class="border-b border-[#E2E2DC] bg-[#FAF9F6] py-10 sm:py-16 px-4 sm:px-10 lg:px-14">
+      <div class="mx-auto max-w-4xl text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-500 bg-white border border-zinc-200 px-3 py-1 rounded-full inline-block mb-2.5">
+          Siapa di Balik Avral Tech
+        </span>
+        <h2 class="font-sans text-2xl sm:text-4xl font-black text-[#141416] mb-3">
+          Kami Tim yang Menjawab Pesan Anda
+        </h2>
+        <p class="font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46] max-w-2xl mx-auto">
+          {teamIntro}
+        </p>
+
+        <div class="gsap-card-group mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 text-left">
+          {
+            team.map((member) => (
+              <div class="gsap-card-item rounded-xl border border-[#E2E2DC] bg-white p-4 sm:p-6 shadow-xs">
+                <div class="flex items-center gap-3 mb-2.5">
+                  <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800 font-bold shrink-0">
+                    ✓
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-[#141416]">{member.role}</h3>
+                    <p class="text-xs text-zinc-500">Tim Avral Tech</p>
+                  </div>
+                </div>
+                <p class="text-xs sm:text-sm leading-relaxed text-zinc-600">
+                  {member.description}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+  </div>
 </BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+
+  function initHeroTextRotator() {
+    const textEl = document.getElementById('hero-rotating-text');
+    if (!textEl) return;
+
+    const phrases = ['di buku', 'di Excel'];
+    let index = 0;
+
+    const intervalId = setInterval(() => {
+      // 1. Teks saat ini meluncur ke atas & memudar keluar
+      gsap.to(textEl, {
+        y: -32,
+        opacity: 0,
+        duration: 0.35,
+        ease: 'power2.in',
+        onComplete: () => {
+          index = (index + 1) % phrases.length;
+          textEl.textContent = phrases[index];
+          // 2. Teks berikutnya meluncur masuk dari bawah & memudar masuk
+          gsap.fromTo(
+            textEl,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.45,
+              ease: 'power2.out',
+            }
+          );
+        },
+      });
+    }, 3000);
+
+    // Bersihkan interval jika berpindah halaman di Astro
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        clearInterval(intervalId);
+      },
+      { once: true }
+    );
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHeroTextRotator);
+  } else {
+    initHeroTextRotator();
+  }
+</script>

@@ -52,46 +52,8 @@ export const DUMMY_DATA_NOTE =
 
 export const projects: Project[] = [
   {
-    slug: 'toko-bangunan',
-    title: 'Sistem Kasir dan Stok untuk Toko Bangunan',
-    businessType: 'Toko Bangunan',
-    icon: 'storefront',
-    accent: '#1E4E8C',
-    tagline: 'Dari catatan buku ke satu layar yang rapi.',
-    cardLine:
-      'Stok sering selisih, sekarang otomatis tercatat setiap ada transaksi.',
-    problem:
-      'Stok barang sering selisih dan penjualan dicatat di buku. Sulit tahu barang apa yang benar-benar ada, dan berapa untung rugi setiap hari.',
-    solution:
-      'Satu sistem untuk kasir, stok barang, dan laporan harian yang bisa dibuka dari HP kapan saja.',
-    result:
-      'Stok tercatat otomatis setiap transaksi, dan laporan harian siap dilihat tanpa perlu menghitung manual.',
-    dummyDataNote: DUMMY_DATA_NOTE,
-    video: null,
-    modules: [],
-  },
-  {
-    slug: 'klinik',
-    title: 'Sistem Pendaftaran Pasien untuk Klinik',
-    businessType: 'Klinik',
-    icon: 'medical',
-    accent: '#1E4E8C',
-    tagline: 'Antrean rapi, berkas pasien tidak hilang lagi.',
-    cardLine:
-      'Antrean berantakan dan berkas hilang, sekarang tertata rapi dan cepat.',
-    problem:
-      'Pasien datang menumpuk, nomor antrean sering lupa, dan berkas pemeriksaan hilang di tumpukan kertas.',
-    solution:
-      'Satu tempat untuk daftar pasien, nomor antrean, dan riwayat berobat yang bisa dibuka kasir maupun dokter.',
-    result:
-      'Antrean tertata, berkas pasien mudah dicari, dan laporan kunjungan harian langsung terlihat.',
-    dummyDataNote: DUMMY_DATA_NOTE,
-    video: null,
-    modules: [],
-  },
-  {
     slug: 'koperasi',
-    title: 'Sistem Simpan Pinjam untuk Koperasi',
+    title: 'Sistem Koperasi Simpan Pinjam',
     businessType: 'Koperasi',
     icon: 'users',
     accent: '#0B7D4E',
@@ -99,22 +61,63 @@ export const projects: Project[] = [
     cardLine:
       'Catatan anggota bertumpuk di buku tebal, sekarang cepat dicari hitungan detik.',
     problem:
-      'Data anggota, simpanan, dan pinjaman dicatat di buku. Sulit mencari riwayat satu anggota, dan sering tidak cocok dengan uang yang ada di tangan.',
+      'Pencatatan simpan pinjam masih manual di buku besar atau Excel. Pengurus kesulitan melacak tunggakan, perhitungan bunga dan denda rawan salah, serta uang titipan anggota sering tercampur dengan kas operasional.',
     solution:
-      'Satu sistem untuk simpanan, peminjaman, dan persetujuan, lengkap dengan buku kas serta laporan bulanan.',
+      'Membangun sistem koperasi web terpadu yang otomatis mengelola simpanan, pengajuan kredit, jadwal angsuran, denda keterlambatan, hingga pemisahan kas riil dengan dana titipan anggota.',
     result:
-      'Riwayat anggota cepat dicari, persetujuan pinjaman lebih tertata, dan laporan bulanan siap dilihat.',
+      'Seluruh transaksi kas sinkron otomatis, tunggakan dan denda terpantau akurat secara real-time, serta posisi "Kas Tersedia" yang aman dibelanjakan dapat diketahui langsung tanpa risiko salah hitung.',
     dummyDataNote: DUMMY_DATA_NOTE,
     video: {
       src: '/videos/koperasi.mp4',
       poster: '/images/poster-koperasi.jpg',
       durationLabel: 'sekitar 2,5 menit',
     },
-    modules: [],
+    modules: [
+      {
+        title: 'Dashboard & Ringkasan Keuangan',
+        description:
+          'KPI finansial real-time, pemantauan tunggakan, dan indikator pemisahan kas fisik dengan dana bebas belanja.',
+      },
+      {
+        title: 'Keanggotaan',
+        description:
+          'Penomoran anggota otomatis, verifikasi dokumen KTP, serta pengelolaan status aktif/keluar yang aman untuk audit.',
+      },
+      {
+        title: 'Simpanan',
+        description:
+          'Pengelolaan simpanan pokok, wajib, dan sukarela dengan proteksi penarikan dana dan sinkronisasi otomatis ke buku kas.',
+      },
+      {
+        title: 'Produk & Pengajuan Pinjaman',
+        description:
+          'Konfigurasi metode bunga (flat/efektif), validasi plafon & tenor kredit, alur persetujuan bertingkat, dan pembuatan jadwal angsuran.',
+      },
+      {
+        title: 'Angsuran, Tunggakan & Denda',
+        description:
+          'Klasifikasi umur tunggakan (aging), kalkulasi denda harian otomatis, serta alokasi prioritas bayar (denda → bunga → pokok).',
+      },
+      {
+        title: 'Buku Kas (Arus Kas)',
+        description:
+          'Pencatatan mutasi kas otomatis dari simpan pinjam dan input pengeluaran operasional manual dengan filter periode.',
+      },
+      {
+        title: 'Laporan',
+        description:
+          'Rekapitulasi lengkap posisi kas, data anggota, transaksi simpanan, serta kolektibilitas kredit pinjaman yang siap audit.',
+      },
+      {
+        title: 'Pengaturan & Keamanan Sistem',
+        description:
+          'Parameter tarif denda fleksibel, pembagian hak akses pengguna (RBAC), dan rekam jejak aktivitas (audit trail).',
+      },
+    ],
   },
   {
     slug: 'lapor-bon',
-    title: 'Sistem Manajemen Lapor Bon untuk Toko',
+    title: 'Sistem Manajemen Lapor Bon',
     businessType: 'Toko dan UMKM',
     icon: 'receipt',
     accent: '#0B7D4E',
@@ -158,7 +161,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'keuangan-organisasi',
-    title: 'Sistem Keuangan untuk Organisasi',
+    title: 'Sistem Keuangan & Alokasi Dana',
     businessType: 'Organisasi',
     icon: 'cash',
     accent: '#1E4E8C',

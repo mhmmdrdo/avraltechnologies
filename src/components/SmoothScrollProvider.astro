@@ -1,0 +1,191 @@
+---
+// SmoothScrollProvider.astro
+// Integrasi Lenis Smooth Scroll dan Orkestrasi Animasi GSAP Terstruktur
+---
+
+<div id="smooth-wrapper" class="relative w-full">
+  <slot />
+</div>
+
+<script>
+  import Lenis from 'lenis';
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  // Daftarkan ScrollTrigger plugin
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Inisialisasi Lenis dengan fisika smooth scroll yang nyaman
+  const lenis = new Lenis({
+    lerp: 0.08,
+    wheelMultiplier: 0.9,
+    smoothWheel: true,
+  });
+
+  (window as any).lenis = lenis;
+
+  // Sinkronisasi Lenis dengan GSAP Ticker & ScrollTrigger
+  lenis.on('scroll', ScrollTrigger.update);
+
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
+
+  gsap.ticker.lagSmoothing(0);
+
+  // Intersepsi tautan anchor untuk scroll halus via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const targetId = anchor.getAttribute('href');
+      if (targetId && targetId !== '#' && targetId.length > 1) {
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          lenis.scrollTo(targetElement as HTMLElement, {
+            offset: -76,
+            duration: 1.1,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+        }
+      }
+    });
+  });
+
+  // Orkestrasi Animasi GSAP
+  const setupGSAPAnimations = () => {
+    // 1. Hero Reveal: Teks Judul dan Subheadline muncul baris demi baris
+    const heroElements = document.querySelectorAll('.gsap-hero-reveal');
+    if (heroElements.length > 0) {
+      gsap.fromTo(
+        heroElements,
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.95,
+          stagger: 0.12,
+          ease: 'power3.out',
+          delay: 0.15,
+        }
+      );
+    }
+
+    // 2. Animasi Garis Pembatas Horisontal (Hairline Draw)
+    const lineX = document.querySelectorAll('.gsap-line-x');
+    lineX.forEach((line) => {
+      gsap.fromTo(
+        line,
+        { scaleX: 0, transformOrigin: 'left center' },
+        {
+          scaleX: 1,
+          duration: 1.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: line,
+            start: 'top 92%',
+          },
+        }
+      );
+    });
+
+    // 3. Staggered Entrance untuk Kartu-Kartu (Bento & Portofolio)
+    const cardGroups = document.querySelectorAll('.gsap-card-group');
+    cardGroups.forEach((group) => {
+      const cards = group.querySelectorAll('.gsap-card-item');
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { y: 35, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: group,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        );
+      }
+    });
+
+    // 4. Timeline Progress Line di Bagian "Bagaimana Caranya"
+    const timelineContainer = document.getElementById('workflow-container');
+    const timelineBar = document.getElementById('workflow-progress-line');
+    if (timelineContainer && timelineBar) {
+      gsap.fromTo(
+        timelineBar,
+        { scaleY: 0, transformOrigin: 'top center' },
+        {
+          scaleY: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: timelineContainer,
+            start: 'top 60%',
+            end: 'bottom 75%',
+            scrub: true,
+          },
+        }
+      );
+    }
+
+    // 5. Langkah Alur Kerja Berurutan (Highlight On Scroll)
+    const stepItems = document.querySelectorAll('.process-step-item');
+    if (stepItems.length > 0) {
+      stepItems.forEach((step, idx) => {
+        ScrollTrigger.create({
+          trigger: step,
+          start: 'top 65%',
+          end: 'bottom 45%',
+          onEnter: () => {
+            stepItems.forEach((s) => s.classList.remove('active-step'));
+            step.classList.add('active-step');
+          },
+          onEnterBack: () => {
+            stepItems.forEach((s) => s.classList.remove('active-step'));
+            step.classList.add('active-step');
+          },
+        });
+      });
+      stepItems[0]?.classList.add('active-step');
+    }
+
+    // 6. Pre-Footer Reveal
+    const preFooter = document.querySelector('.gsap-prefooter-reveal');
+    if (preFooter) {
+      gsap.fromTo(
+        preFooter,
+        { y: 35, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: preFooter,
+            start: 'top 88%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    ScrollTrigger.refresh();
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 350);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupGSAPAnimations);
+  } else {
+    setupGSAPAnimations();
+  }
+
+  window.addEventListener('load', () => {
+    ScrollTrigger.refresh();
+  });
+</script>

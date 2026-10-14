@@ -23,7 +23,7 @@ export interface TeamMember {
 }
 
 export const teamIntro =
-  'Kami tim kecil yang mengerjakan sistem untuk pemilik usaha. Tidak banyak orang, tapi pekerjaannya kami selesaikan sendiri sampai Anda benar-benar memakainya.';
+  'Kami tim yang mengerjakan sistem untuk pemilik usaha. Tidak banyak orang, tapi pekerjaannya kami selesaikan sendiri sampai Anda benar-benar memakainya.';
 
 export const team: TeamMember[] = [
   {

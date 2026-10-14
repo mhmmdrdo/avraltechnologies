@@ -1,0 +1,204 @@
+---
+// src/components/ProjectShowcaseHorizontal.astro
+// Showcase Portofolio dengan Gerak Horizontal Otomatis (Auto-Scroll), Pause on Hover/Touch, dan Tombol Navigasi Manual
+import type { Project } from "../data/projects";
+import ProjectShowcaseCard from "./ProjectShowcaseCard.astro";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+// Duplikasi daftar proyek agar perputaran (infinite loop) berjalan mulus tanpa celah kosong
+const displayProjects = [...projects, ...projects];
+---
+
+<div class="relative w-full overflow-hidden bg-[#F7F7F4] py-4 sm:py-8">
+  <!-- Wadah Rel Horizontal Scroll -->
+  <div
+    id="horizontal-scroll-container"
+    class="relative w-full cursor-grab active:cursor-grabbing overflow-x-auto scrollbar-none py-2 px-4 sm:px-8"
+    style="scroll-behavior: auto; -webkit-overflow-scrolling: touch;"
+  >
+    <div
+      id="horizontal-scroll-track"
+      class="flex gap-5 sm:gap-7 w-max items-stretch select-none"
+    >
+      {
+        displayProjects.map((project, index) => {
+          const originalIndex = index % projects.length;
+          return (
+            <div class="w-[310px] sm:w-[420px] lg:w-[460px] shrink-0">
+              <ProjectShowcaseCard project={project} index={originalIndex} />
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Sembunyikan scrollbar bawaan browser agar tampilan tetap bersih */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+</style>
+
+<script>
+  function initAutoHorizontalScroll() {
+    const container = document.getElementById("horizontal-scroll-container");
+    const track = document.getElementById("horizontal-scroll-track");
+    const prevBtn = document.getElementById("scroll-prev-btn");
+    const nextBtn = document.getElementById("scroll-next-btn");
+
+    if (!container || !track) return;
+
+    let isPaused = false;
+    let isDragging = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let animationFrameId: number;
+    const speed = 0.85; // Kecepatan gerak nyaman (pixel per frame)
+
+    // Deteksi jika pengguna mengaktifkan preferensi kurangi gerak
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    // Loop Animasi Gerak Horizontal Mulus
+    function tick() {
+      if (!isPaused && !isDragging && !prefersReducedMotion) {
+        container!.scrollLeft += speed;
+
+        // Jika scroll mencapai separuh (karena list diduplikasi), reset ke awal secara mulus
+        const halfWidth = track!.scrollWidth / 2;
+        if (container!.scrollLeft >= halfWidth) {
+          container!.scrollLeft -= halfWidth;
+        }
+      }
+      animationFrameId = requestAnimationFrame(tick);
+    }
+
+    if (!prefersReducedMotion) {
+      animationFrameId = requestAnimationFrame(tick);
+    }
+
+    // Jeda saat kursor mouse berada di atas kartu (Desktop)
+    container.addEventListener("mouseenter", () => {
+      isPaused = true;
+    });
+
+    container.addEventListener("mouseleave", () => {
+      isPaused = false;
+      isDragging = false;
+    });
+
+    // Jeda saat disentuh di layar ponsel (Touch)
+    container.addEventListener(
+      "touchstart",
+      () => {
+        isPaused = true;
+      },
+      { passive: true },
+    );
+
+    container.addEventListener(
+      "touchend",
+      () => {
+        // Beri jeda 1.2 detik setelah disentuh sebelum kembali bergerak otomatis
+        setTimeout(() => {
+          isPaused = false;
+        }, 1200);
+      },
+      { passive: true },
+    );
+
+    let hasDragged = false;
+    const dragThreshold = 6;
+
+    // Drag-to-scroll dengan Mouse
+    container.addEventListener("mousedown", (e) => {
+      isDragging = true;
+      hasDragged = false;
+      isPaused = true;
+      startX = e.pageX - container!.offsetLeft;
+      scrollStart = container!.scrollLeft;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (isDragging) {
+        isDragging = false;
+        setTimeout(() => {
+          isPaused = false;
+        }, 1200);
+      }
+    });
+
+    container.addEventListener("mousemove", (e) => {
+      if (!isDragging) return;
+      const x = e.pageX - container!.offsetLeft;
+      if (Math.abs(x - startX) > dragThreshold) {
+        hasDragged = true;
+      }
+      const walk = (x - startX) * 1.5;
+      container!.scrollLeft = scrollStart - walk;
+    });
+
+    // Cegah navigasi jika baru saja melakukan drag, izinkan jika klik biasa
+    container.addEventListener(
+      "click",
+      (e) => {
+        if (hasDragged) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
+
+    // Tombol Navigasi Manual
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        isPaused = true;
+        const scrollAmount = window.innerWidth < 640 ? 320 : 440;
+        container!.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+        setTimeout(() => {
+          isPaused = false;
+        }, 2000);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        isPaused = true;
+        const scrollAmount = window.innerWidth < 640 ? 320 : 440;
+        container!.scrollBy({ left: scrollAmount, behavior: "smooth" });
+        setTimeout(() => {
+          isPaused = false;
+        }, 2000);
+      });
+    }
+
+    // Pembersihan jika Astro berganti halaman
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+        }
+      },
+      { once: true },
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAutoHorizontalScroll);
+  } else {
+    initAutoHorizontalScroll();
+  }
+</script>
