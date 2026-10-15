@@ -36,6 +36,7 @@ export type IconName =
   | 'film'
   | 'sparkle'
   | 'cash'
+  | 'package'
   | 'receipt';
 
 /** Ikon yang memakai fill, bukan stroke. */
@@ -87,6 +88,8 @@ export const icons: Record<IconName, string> = {
     '<path d="m12 2.6 2.3 6 6 2.3-6 2.3-2.3 6-2.3-6-6-2.3 6-2.3 2.3-6Z"/>',
   cash:
     '<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/><path d="M6.2 14.6h4.1"/><circle cx="17.5" cy="14.6" r="1.3"/>',
+  package:
+    '<path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 12v9.5"/>',
   receipt:
     '<path d="M5.5 2.5h13a1 1 0 0 1 1 1v18l-2.5-1.6-2.5 1.6-3-1.6-3 1.6L5 21.5l-2.5 1.6v-17.6a1 1 0 0 1 1-1Z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/>',
 };

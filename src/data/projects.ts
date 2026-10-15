@@ -70,7 +70,7 @@ export const projects: Project[] = [
     video: {
       src: '/videos/koperasi.mp4',
       poster: '/images/poster-koperasi.jpg',
-      durationLabel: 'sekitar 2,5 menit',
+      durationLabel: 'sekitar 7,5 menit',
     },
     modules: [
       {
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     video: {
       src: '/videos/lapor-bon.mp4',
       poster: '/images/poster-lapor-bon.jpg',
-      durationLabel: 'sekitar 1,5 menit',
+      durationLabel: 'sekitar 3 menit',
     },
     modules: [
       {
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     video: {
       src: '/videos/keuangan-organisasi.mp4',
       poster: '/images/poster-keuangan-organisasi.jpg',
-      durationLabel: 'sekitar 1,5 menit',
+      durationLabel: 'sekitar 3 menit',
     },
     modules: [
       {
@@ -226,6 +226,50 @@ export const projects: Project[] = [
         title: 'Master Data',
         description:
           'Manajemen data cabang/daerah dan akun pengguna dengan pembagian hak akses Admin Pusat vs Bendahara Cabang.',
+      },
+    ],
+  },
+  {
+    slug: 'manajemen-stok-gudang',
+    title: 'Sistem Manajemen Stok & Gudang',
+    businessType: 'Gudang & Multi-Cabang',
+    icon: 'package',
+    accent: '#B45309',
+    tagline: 'Perpindahan stok gudang ke cabang kini transparan, rapi, dan terpantau real-time.',
+    cardLine:
+      'Pencatatan stok bahan baku manual dan rawan selisih, sekarang otomatis dengan verifikasi dua arah.',
+    problem:
+      'Pencatatan stok dan restok harian ke cabang masih manual via buku fisik dan chat WhatsApp. Akibatnya, sering terjadi selisih barang tanpa rekam jejak, outlet kehabisan bahan baku di jam sibuk, dan pemilik usaha kesulitan memantau stok riil secara akurat.',
+    solution:
+      'Kami membangun sistem manajemen stok multi-cabang berbasis web dengan alur verifikasi dua arah. Setiap pengiriman gudang wajib dikonfirmasi fisik oleh cabang untuk mencatat selisih otomatis, dilengkapi hak akses terisolasi per peran dan persetujuan stok opname terpusat oleh pemilik.',
+    result:
+      'Pemilik dapat memantau stok gudang dan seluruh cabang secara real-time dari satu dashboard. Selisih pengiriman terdeteksi transparan, waktu koordinasi restok harian terpangkas drastis, dan laporan operasional siap diekspor ke Excel maupun PDF kapan saja.',
+    dummyDataNote: '',
+    video: {
+      src: '/videos/manajemen-stok-gudang.mp4',
+      poster: '/images/poster-manajemen-stok-gudang.jpg',
+      durationLabel: 'sekitar 8 menit',
+    },
+    modules: [
+      {
+        title: 'Manajemen Mutasi & Restok Cabang',
+        description:
+          'Pengelolaan siklus transfer barang antar gudang dan cabang: pengajuan restok dari toko, surat jalan pengiriman gudang, serta konfirmasi fisik dengan pencatatan selisih (variance tracking).',
+      },
+      {
+        title: 'Penerimaan & Pengeluaran Stok',
+        description:
+          'Pencatatan pasokan masuk dari supplier (inbound) dan pencatatan bahan keluar toko (outbound) dengan klasifikasi alasan terstandar (pemakaian, barang rusak, kedaluwarsa, atau hilang).',
+      },
+      {
+        title: 'Audit & Stok Opname Terpusat',
+        description:
+          'Validasi periodik antara stok fisik dan stok sistem dengan sistem kunci otorisasi: penyesuaian saldo hanya dapat diterapkan setelah disetujui langsung oleh pemilik (owner approval).',
+      },
+      {
+        title: 'Kartu Stok & Laporan Analitik',
+        description:
+          'Monitoring stok menipis (low-stock alert), buku besar mutasi barang berjalan yang tidak dapat dimanipulasi (immutable ledger/audit trail), serta ekspor laporan ke Excel dan PDF.',
       },
     ],
   },
