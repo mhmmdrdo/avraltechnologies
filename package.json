@@ -15,6 +15,7 @@
     "check": "astro check",
     "assets:image": "node scripts/build-images.mjs",
     "assets:video": "node scripts/build-video.mjs",
+    "compress:video": "node scripts/compress-video.mjs",
     "shots": "node scripts/screenshot.mjs",
     "check:prd": "node scripts/check-prd.mjs"
   },

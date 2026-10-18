@@ -133,37 +133,30 @@ yang tampil adalah perannya saja.
 
 ## Video demo
 
-Tiga video sudah siap tayang di `public/videos/`:
+Empat video sistem operasional nyata sudah siap tayang di `public/videos/`:
 
-| Video | Durasi | Ukuran | Isi |
-| --- | --- | --- | --- |
-| Koperasi | 2 menit 54 detik | 4,3 MB | Simpanan, pinjaman, angsuran, buku kas, laporan |
-| Lapor Bon | 1 menit 29 detik | 2,4 MB | Foto bon jadi catatan, verifikasi, laporan kas usaha |
-| Keuangan Organisasi | 1 menit 37 detik | 2,4 MB | Pengajuan dana, persetujuan per peran, aset, laporan |
+| Video | Resolusi | Durasi | Ukuran | Isi |
+| :--- | :---: | :---: | :---: | :--- |
+| **Keuangan Organisasi** | 1440 × 810 | ~3 menit (03:18) | 14,2 MB | Pengajuan dana, approval berjenjang, arus kas, ekspor PDF/Excel |
+| **Lapor Bon** | 1440 × 810 | ~3 menit (03:10) | 15,8 MB | Foto bon digital, verifikasi admin, laporan kas operasional |
+| **Koperasi Simpan Pinjam** | 1440 × 810 | ~7,5 menit (07:33) | 31,5 MB | Simpanan, pinjaman, angsuran, buku kas, kolektibilitas kredit |
+| **Manajemen Stok & Gudang**| 1280 × 720 | ~8 menit (07:55) | 24,9 MB | Mutasi stok 2-arah, supplier, waste, stok opname, kartu stok |
 
-Semuanya sudah 720p H.264, di bawah 15 MB, dan tidak diputar otomatis
-(ikuti aturan PRD: `controls`, `playsinline`, `preload="metadata"`).
+Semuanya berformat **Web-Optimized MP4 (H.264 + AAC Audio)** dengan flag `+faststart` agar video streaming instan di HP maupun desktop tanpa jeda buffering.
 
-### Penyamaran data sensitif
+> [!CAUTION]
+> **ATURAN WAJIB KOMPRESI SEBELUM COMMIT:**
+> Video hasil rekaman layar mentah (sering berukuran 150 MB - 500 MB+) **DILARANG KERAS** di-commit ke Git.
+> GitHub akan otomatis menolak (*reject*) push jika ada file > 100 MB (`remote: error: GH001`).
+> Seluruh file video mentah di luar `public/videos/` sudah otomatis disaring oleh [`.gitignore`](file:///.gitignore).
+>
+> Selalu kompresi video baru dengan perintah:
+> ```bash
+> npm run compress:video -- "path/ke/video-mentah.mp4" slug-project
+> ```
 
-Bagian yang berisi data pribadi sudah disamarkan **sebelum** video dikirim
-untuk video Koperasi dan Lapor Bon. Video Keuangan Organisasi sengaja
-ditampilkan apa adanya, dengan dua lapis keterangan: label **"Data dummy"**
-yang menempel di area video, dan catatan panjang di bawahnya yang menyebut
-nama orang, nama daerah, nomor rekening, dan nominal semuanya data fiktif
-untuk keperluan showcase.
-
-Semua area dan rentang detik yang disamarkan tercatat di
-**`scripts/video-masks.json`**. Cara memetakan nama yang tersebar di banyak
-layar ada di **`public/videos/README.md`**.
-
-Langkah memasang video baru ada di **`public/videos/README.md`**.
-
-### Thumbnail galeri
-
-Thumbnail kartu diambil **langsung dari frame video aslinya**, bukan gambar
-ilustrasi, karena calon klien bisa melihat sistemnya sungguhan. Project
-yang videonya belum ada masih memakai ilustrasi.
+### Thumbnail & Poster Galeri
+Poster dan thumbnail kartu diambil **langsung dari tangkapan layar dashboard aktif** masing-masing sistem (bukan ilustrasi atau layar login), sehingga calon klien dapat langsung melihat keaslian sistem operasional yang dibuat. Project yang videonya belum ada masih memakai ilustrasi.
 
 ---
 
@@ -220,9 +213,9 @@ Nilai ini dipakai untuk sitemap dan tautan kanonik.
 | `npm run dev` | server pengembangan |
 | `npm run build` | membangun situs ke `dist/` |
 | `npm run preview` | menjalankan hasil build |
+| `npm run compress:video` | **mengompres video demo** (H.264 web-optimized, wajib sebelum commit) |
 | `npm run check:prd` | memeriksa aturan PRD otomatis di 8 ukuran layar |
 | `npm run assets:image` | membuat ulang logo, thumbnail, gambar WhatsApp |
-| `npm run assets:video` | mengompres video demo + membuat poster |
 | `npm run shots` | tangkapan layar di beberapa ukuran HP dan desktop |
 
 ### Pemeriksaan otomatis

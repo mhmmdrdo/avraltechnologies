@@ -1,104 +1,62 @@
-# Video demo
+# Video Demo Showcase (Avral Tech)
 
-Folder ini berisi video yang sudah siap tayang.
+Folder ini berisi video demo yang **sudah dikompresi dan siap tayang** di website.
 
-| Berkas | Asal | Durasi | Ukuran |
-| --- | --- | --- | --- |
-| `koperasi.mp4` | `Ksp.mp4` | 2 menit 54 detik | 4,3 MB |
-| `lapor-bon.mp4` | `Lapor_bon.mp4` | 1 menit 29 detik | 2,4 MB |
-| `keuangan-organisasi.mp4` | `Keuangan_Organisasi.mp4` | 1 menit 37 detik | 2,4 MB |
+| Berkas | Proyek | Resolusi | Durasi | Ukuran Hasil |
+| :--- | :--- | :---: | :---: | :---: |
+| `keuangan-organisasi.mp4` | Sistem Keuangan & Alokasi Dana | 1440 × 810 | ~3 menit (03:18) | **14,2 MB** |
+| `lapor-bon.mp4` | Sistem Manajemen Lapor Bon | 1440 × 810 | ~3 menit (03:10) | **15,8 MB** |
+| `koperasi.mp4` | Sistem Koperasi Simpan Pinjam | 1440 × 810 | ~7,5 menit (07:33) | **31,5 MB** |
+| `manajemen-stok-gudang.mp4` | Sistem Manajemen Stok & Gudang | 1280 × 720 | ~8 menit (07:55) | **24,9 MB** |
 
-Semuanya sudah 720p H.264, di bawah 15 MB, dan bisa diputar di Android
-maupun iPhone.
+Semua video di folder ini berformat **Web-Optimized MP4 (H.264 Main Profile + AAC Audio)** dengan flag `+faststart` (video dapat langsung diputar secara instan di HP Android, iPhone, dan Laptop tanpa jeda *buffering*).
 
-## Data yang sudah disamarkan
+---
 
-Sebelum video dikirim ke sini, bagian yang berisi data pribadi sudah
-diburam. Daftar lengkap ada di `scripts/video-masks.json`.
+## ⚠️ ATURAN PENTING: Video Mentah Wajib Dikompresi Terlebih Dahulu
 
-### Koperasi
+1. **Jangan pernah meng-commit file video mentah (raw screen recording) ke Git!**
+   - File mentah dari screen recorder biasanya berukuran **150 MB hingga 500 MB+**.
+   - **GitHub secara tegas menolak (*reject*)** push yang memuat file berukuran di atas 100 MB (`remote: error: GH001: Large files detected`).
+   - Vercel juga memiliki batasan ukuran paket deploy.
+2. **Proteksi `.gitignore`:**
+   - Seluruh file video mentah di luar folder ini (`*.mp4`, `*.mov`, `*.avi`, `*.webm`, dll.) telah didaftarkan di [`.gitignore`](file:///d:/a/Portofolio/.gitignore) agar tidak sengaja terdorong ke repository.
+   - **Hanya** file video yang berada di dalam `public/videos/*.mp4` yang diizinkan masuk ke repository.
 
-| Detik | Yang disamarkan |
-| --- | --- |
-| 149-162 | Nama koperasi pada judul laporan |
-| 162-168 | Nama dan email pengguna di layar Manajemen Pengguna |
+---
 
-### Lapor Bon
+## Cara Menambah / Mengompresi Video Baru
 
-| Detik | Yang disamarkan |
-| --- | --- |
-| 0-28 | Nomor HP di header |
-| 27-33 | Email pada layar masuk |
+Kami telah menyediakan script kompresi otomatis di [`scripts/compress-video.mjs`](file:///d:/a/Portofolio/scripts/compress-video.mjs) yang memanfaatkan library `ffmpeg-static` bawaan proyek.
 
-### Keuangan Organizeansi
+### Opsi A: Kompresi File Spesifik
+Jika Anda memiliki file rekaman video baru di mana saja di komputer Anda:
 
-Video ini **tidak disamarkan** atas permintaan klien. Semua nama, nomor
-rekening, dan nominal ditampilkan apa adanya.
+```bash
+npm run compress:video -- "path/ke/file-video-mentah.mp4" slug-project
+```
 
-Sebagai gantinya, halaman detailnya diberi keterangan yang tegas:
+**Contoh:**
+```bash
+npm run compress:video -- "D:/rekaman/toko-bangunan.mp4" toko-bangunan
+```
+Hasil kompresi otomatis disimpan di `public/videos/toko-bangunan.mp4`.
 
-- label **"Data dummy"** menempel di pojok kiri atas area video, jadi
-  tetap terlihat saat video sedang diputar,
-- catatan panjang di bawah video yang menyebutkan bahwa nama orang, nama
-  daerah, nomor rekening, dan nominal semuanya data fiktif untuk
-  keperluan showcase.
+---
 
-Kalau nanti ikut disamarkan, blok mask-nya tinggal ditambahkan kembali
-ke `scripts/video-masks.json` lalu pipeline dijalankan ulang. Daftar
-koordinat untuk 15 layarnya sudah pernah dipakai dan bisa ditemukan di
-riwayat perubahan berkas ini.
+### Opsi B: Batch Otomatis
+Jika Anda menaruh file export video (misal `export-*.mp4`) di root folder proyek atau di folder `_tmp/`, jalankan saja:
 
-## Menambah video baru
+```bash
+npm run compress:video
+```
+Script akan mendeteksi file dan mengompresnya secara batch ke `public/videos/`.
 
-1. Rekam dengan **data contoh**, durasi 1-2 menit.
-2. Simpan berkas mentahnya di `_tmp/`, lalu jalankan:
+---
 
-   ```bash
-   npm run assets:video -- _tmp/video-baru.mp4 arrival-2
-   ```
-
-   Script akan menyamar sesuai `video-masks.json`, memotong ukuran ke
-   720p H.264 di bawah 15 MB, lalu membuat gambar poster.
-3. Hasilnya muncul di sini sebagai `arrival-2.mp4`, posternya di
-   `public/images/poster-arrival-2.jpg`.
-4. Tambahkan `videoFrame` di `scripts/build-images.mjs`, lalu jalankan
-   `npm run assets:image` supaya kartu galeri memakai frame video asli.
-5. Buka `src/data/projects.ts`, tambahkan project-nya beserta bagian
-   `video`.
-6. Deploy ulang.
-
-### Kalau nama muncul di banyak tempat
-
-### Kalau nanti ingin menyamarkan nama
-
-Video seperti Keuangan Organisasi punya nama di puluhan layar dengan
-posisi berbeda-beda, jadi satu kotak blur tidak cukup. Cara yang dipakai
-kalau someday diperlukan:
-
-1. Ambil contact sheet lebih dulu untuk memetakan layar mana saja yang
-   memuat nama:
-
-   ```bash
-   npx ffmpeg -i sumber.mp4 -vf "fps=1/4,tile=6x4" -frames:v 1 sheet.jpg
-   ```
-
-2. Ekstrak satu frame resolusi penuh dari tiap layar untuk mengukur
-   koordinat kolomnya.
-3. Tulis satu blok mask per layar di `video-masks.json`.
-4. Jalankan pipeline, lalu **baca ulang frame dari video hasil** untuk
-   memastikan tidak ada nama yang lolos. Halaman yang sedang di-scroll
-   paling mudah celah: posisi baris bergeser, jadi kotak blurnya dibuat
-   lebih tinggi dari yang terlihat saat itu saja.
-
-## Catatan
-
-- Koordinat `x`, `y`, `w`, `h` memakai piksel video **asli** (1280x720),
-  bukan hasil kompresi.
-- `posterAt` menentukan detik yang dipakai sebagai gambar poster. Pilih
-  frame yang bersih: hindari frame dengan spinner mouse atau notifikasi
-  "recording started".
-- Jangan pernah meng-commit berkas video mentah yang besar. Berkas
-  `.gitignore` menyaring semua `*.mp4` kecuali yang ada di folder ini.
-- Kalau video sudah banyak dan kuota Vercel mulai terasa, pindahkan
-  penyimpanannya ke layanan lain atau sematkan video YouTube tidak
-  terdaftar.
+## Standar Teknis Kompresi
+- **Codec Video:** H.264 (`libx264`), profile `main`, level `4.0`, format piksel `yuv420p` (kompatibel di semua browser HP & PC).
+- **Resolusi:** 100% resolusi asli tanpa *downscaling* (`scale=trunc(iw/2)*2:trunc(ih/2)*2`). Teks dashboard dan nominal angka tetap tajam terbaca.
+- **Tingkat Kompresi:** CRF 28 (menghemat ukuran ~90% - 95% untuk antarmuka web statis).
+- **Audio:** AAC Stereo 96 kbps (suara narasi demo tetap jernih).
+- **FastStart:** `-movflags +faststart` (memindahkan indeks *moov atom* ke awal file untuk streaming instan).

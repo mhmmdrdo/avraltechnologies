@@ -8,9 +8,12 @@ _tmp/
 .env
 .env.production
 
-# Video sumber mentah berukuran ratusan MB TIDAK boleh masuk ke git.
+# Video sumber mentah berukuran puluhan/ratusan MB TIDAK boleh masuk ke git.
 # GitHub menolak file di atas 100 MB dan Vercel membatasi ukuran deploy.
-# Hanya file final terkompresi di public/videos/ yang dilacak.
+# HANYA file video final terkompresi di public/videos/*.mp4 yang dilacak.
 *.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
 !public/videos/*.mp4
-
