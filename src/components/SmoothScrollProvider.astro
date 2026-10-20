@@ -112,6 +112,160 @@
       }
     });
 
+    // 4. Animasi Khusus Bagian Solusi Digitalisasi Kerja (GSAP Timeline + ScrollTrigger + Parallax)
+    const solusiSection = document.getElementById('solusi');
+    if (solusiSection) {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          isDesktop: '(min-width: 768px)',
+          isMobile: '(max-width: 767px)',
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          const { isDesktop, reduceMotion } = context.conditions as any;
+          if (reduceMotion) return;
+
+          // A. Timeline Entrance Berurutan saat bagian masuk viewport
+          const solusiTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: solusiSection,
+              start: isDesktop ? 'top 78%' : 'top 85%',
+              once: true,
+            },
+            defaults: { ease: 'power2.out', duration: 0.75 },
+          });
+
+          // Teks Header Kiri
+          solusiTl
+            .fromTo(
+              '#solusi-badge',
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.5 }
+            )
+            .fromTo(
+              '#solusi-title',
+              { y: 25, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.65 },
+              '-=0.3'
+            )
+            .fromTo(
+              '#solusi-desc',
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.55 },
+              '-=0.35'
+            )
+            // 3 Kartu Manfaat Masuk Berurutan (Stagger)
+            .fromTo(
+              '.solusi-benefit-item',
+              { x: isDesktop ? -28 : -16, autoAlpha: 0 },
+              {
+                x: 0,
+                autoAlpha: 1,
+                duration: 0.6,
+                stagger: 0.12,
+                ease: 'power2.out',
+              },
+              '-=0.3'
+            )
+            // Studio Backdrop & Gambar Mockup di Kanan
+            .fromTo(
+              '#solusi-studio',
+              { y: 35, scale: 0.95, autoAlpha: 0 },
+              {
+                y: 0,
+                scale: 1,
+                autoAlpha: 1,
+                duration: 0.8,
+                ease: 'power2.out',
+              },
+              '-=0.55'
+            )
+            // Floating Badges "Pop" dengan Efek Elastic/Back
+            .fromTo(
+              '#solusi-badge-rekap',
+              { scale: 0.65, y: -15, autoAlpha: 0 },
+              {
+                scale: 1,
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.6,
+                ease: 'back.out(1.8)',
+              },
+              '-=0.35'
+            )
+            .fromTo(
+              '#solusi-badge-approval',
+              { scale: 0.65, y: 15, autoAlpha: 0 },
+              {
+                scale: 1,
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.6,
+                ease: 'back.out(1.8)',
+              },
+              '-=0.4'
+            );
+
+          // B. Parallax Scrub pada Layar Desktop untuk Efek Kedalaman 3D
+          if (isDesktop) {
+            gsap.to('#solusi-badge-rekap', {
+              yPercent: -18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: solusiSection,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            });
+
+            gsap.to('#solusi-badge-approval', {
+              yPercent: 18,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: solusiSection,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2,
+              },
+            });
+
+            gsap.to('#solusi-device-img', {
+              yPercent: -4,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: solusiSection,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1,
+              },
+            });
+          }
+
+          // C. Efek Levitasi Mengambang Halus (Continuous Breathing Animation)
+          gsap.to('#solusi-badge-rekap', {
+            y: '-=5',
+            duration: 2.6,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 1.2,
+          });
+
+          gsap.to('#solusi-badge-approval', {
+            y: '+=5',
+            duration: 3.0,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            delay: 1.5,
+          });
+        }
+      );
+    }
+
     // 4. Timeline Progress Line di Bagian "Bagaimana Caranya"
     const timelineContainer = document.getElementById('workflow-container');
     const timelineBar = document.getElementById('workflow-progress-line');

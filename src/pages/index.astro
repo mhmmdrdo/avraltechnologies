@@ -110,14 +110,16 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
     <section id="solusi" class="scroll-mt-16 bg-[#FBFBFA]">
       <div class="p-5 sm:p-8 lg:p-14 py-12 sm:py-16 lg:py-20">
         <div
-          class="gsap-card-group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center"
+          class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center"
         >
           <!-- KOLOM KIRI: TEKS & 3 MANFAAT NYATA -->
           <div
-            class="gsap-card-item lg:col-span-6 xl:col-span-6 flex flex-col justify-center"
+            id="solusi-left-col"
+            class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center"
           >
             <div>
               <span
+                id="solusi-badge"
                 class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-900"
               >
                 <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
@@ -125,12 +127,14 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
               </span>
 
               <h2
+                id="solusi-title"
                 class="mt-3 font-sans text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black tracking-tight text-[#141416] leading-[1.18]"
               >
                 Sistem digital yang dibuat mengikuti alur kerja usaha Anda
               </h2>
 
               <p
+                id="solusi-desc"
                 class="mt-3.5 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-[#3F3F46]"
               >
                 Anda tidak perlu mengubah kebiasaan yang sudah berjalan. Dari
@@ -140,10 +144,10 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
             </div>
 
             <!-- 3 Poin Manfaat Langsung (Lebih Ramping & Kompak) -->
-            <div class="mt-6 space-y-2.5 sm:space-y-3">
+            <div id="solusi-benefits-list" class="mt-6 space-y-2.5 sm:space-y-3">
               <!-- Manfaat 1 -->
               <div
-                class="group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
+                class="solusi-benefit-item group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
               >
                 <div
                   class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-100"
@@ -175,7 +179,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
 
               <!-- Manfaat 2 -->
               <div
-                class="group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
+                class="solusi-benefit-item group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
               >
                 <div
                   class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-100"
@@ -207,7 +211,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
 
               <!-- Manfaat 3 -->
               <div
-                class="group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
+                class="solusi-benefit-item group flex items-start gap-3 rounded-xl border border-[#E2E2DC] bg-white p-3 sm:p-3.5 shadow-2xs hover:border-emerald-300 hover:bg-emerald-50/20 transition-all duration-200"
               >
                 <div
                   class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700 transition-colors group-hover:bg-amber-100"
@@ -240,21 +244,25 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
 
           <!-- KOLOM KANAN: MOCKUP DASHBOARD SISTEM DIGITAL DENGAN FLOATING BADGES & STUDIO BACKDROP -->
           <div
-            class="gsap-card-item lg:col-span-6 xl:col-span-6 flex items-center justify-center pt-4 lg:pt-0"
+            id="solusi-right-col"
+            class="lg:col-span-6 xl:col-span-6 flex items-center justify-center pt-4 lg:pt-0"
           >
             <div class="relative w-full">
               <!-- Background Ambient Glow -->
               <div
+                id="solusi-ambient-glow"
                 class="absolute -inset-3 bg-gradient-to-tr from-emerald-100/50 via-blue-50/40 to-amber-50/30 rounded-3xl filter blur-2xl opacity-75 -z-10"
               >
               </div>
 
               <!-- Studio Showcase Backdrop -->
               <div
+                id="solusi-studio"
                 class="relative rounded-3xl border border-zinc-200/70 bg-gradient-to-b from-white/90 via-zinc-50/70 to-slate-100/50 p-4 sm:p-6 lg:p-7 shadow-xs"
               >
                 <!-- Floating Badge 1 (Kiri Atas): Status Rekap Real-Time -->
                 <div
+                  id="solusi-badge-rekap"
                   class="absolute -top-3.5 sm:-top-4 -left-2 sm:-left-3 z-20 flex items-center gap-2.5 rounded-xl border border-zinc-200/90 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-md transition-transform hover:-translate-y-0.5"
                 >
                   <div
@@ -296,6 +304,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
                 <!-- Gambar Mockup Utama -->
                 <div class="py-2 px-1 sm:px-2 flex items-center justify-center">
                   <img
+                    id="solusi-device-img"
                     src="/images/mockup-dual-device.webp"
                     alt="Dasbor Operasional Terpadu di Laptop dan Smartphone"
                     class="w-full h-auto object-contain transition-transform duration-500 hover:scale-[1.02]"
@@ -303,8 +312,9 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
                   />
                 </div>
 
-                <!-- Floating Badge 3 (Kanan Bawah): Persetujuan Mobile -->
+                <!-- Floating Badge 2 (Kanan Bawah): Persetujuan Mobile -->
                 <div
+                  id="solusi-badge-approval"
                   class="absolute -bottom-3 sm:-bottom-4 -right-2 sm:-right-3 z-20 flex items-center gap-2.5 rounded-xl border border-zinc-200/90 bg-white/95 px-3 py-2 shadow-lg backdrop-blur-md transition-transform hover:-translate-y-0.5"
                 >
                   <div

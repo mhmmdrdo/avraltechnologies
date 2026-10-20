@@ -81,15 +81,15 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
       </a>
     </nav>
 
-    <!-- Tombol WhatsApp Kanan (Optimal untuk Layar Mobile 360px & Desktop) -->
-    <div class="flex items-center shrink-0">
+    <!-- Aksi Kanan: Tombol WhatsApp & Tombol Menu Mobile -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
       <a
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         data-wa
         data-wa-source="navbar-cta"
-        class="group inline-flex items-center gap-2 rounded-lg bg-[#0B7D4E] px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-[15px] font-extrabold text-white shadow-sm transition-all duration-200 hover:bg-[#08613C] hover:shadow-md"
+        class="group inline-flex items-center gap-1.5 sm:gap-2 rounded-lg bg-[#0B7D4E] px-3 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-[15px] font-extrabold text-white shadow-sm transition-all duration-200 hover:bg-[#08613C] hover:shadow-md"
       >
         <!-- Ikon WhatsApp -->
         <svg
@@ -101,8 +101,245 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
           ></path>
         </svg>
         <span class="hidden sm:inline">Konsultasi Gratis</span>
-        <span class="sm:hidden">Chat WA</span>
+        <span class="sm:hidden font-bold">Chat WA</span>
       </a>
+
+      <!-- Tombol Hamburger Menu Mobile -->
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="inline-flex md:hidden items-center justify-center h-8.5 w-8.5 rounded-lg border border-[#E2E2DC] bg-white text-zinc-700 hover:text-[#0B7D4E] hover:border-emerald-300 hover:bg-emerald-50/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#0B7D4E]/30"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+      >
+        <!-- Icon Hamburger (3 Garis) -->
+        <svg
+          id="hamburger-icon"
+          class="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          stroke-width="2.2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+        <!-- Icon Silang Tutup -->
+        <svg
+          id="close-icon"
+          class="hidden h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+          stroke-width="2.2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Panel Dropdown Menu Mobile (Slide Down Mulus) -->
+  <div
+    id="mobile-nav-panel"
+    class="hidden md:hidden border-t border-[#E2E2DC] bg-[#FBFBFA]/98 backdrop-blur-xl px-4 py-3 shadow-xl transition-all"
+  >
+    <nav class="flex flex-col space-y-1" aria-label="Navigasi Menu Mobile">
+      <a
+        href="/#solusi"
+        class="mobile-nav-link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold text-zinc-800 hover:bg-emerald-50/80 hover:text-[#0B7D4E] transition-all"
+      >
+        <span class="flex items-center gap-2.5">
+          <span
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-[#0B7D4E]"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </span>
+          <span>Solusi Usaha</span>
+        </span>
+      </a>
+
+      <a
+        href="/#cara-kerja"
+        class="mobile-nav-link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold text-zinc-800 hover:bg-emerald-50/80 hover:text-[#0B7D4E] transition-all"
+      >
+        <span class="flex items-center gap-2.5">
+          <span
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-[#0B7D4E]"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </span>
+          <span>Cara Kerja</span>
+        </span>
+      </a>
+
+      <a
+        href="/#sistem-yang-kami-kerjakan"
+        class="mobile-nav-link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold text-zinc-800 hover:bg-emerald-50/80 hover:text-[#0B7D4E] transition-all"
+      >
+        <span class="flex items-center gap-2.5">
+          <span
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-[#0B7D4E]"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"
+              ></path>
+            </svg>
+          </span>
+          <span>Portofolio</span>
+        </span>
+      </a>
+
+      <a
+        href="/#biaya"
+        class="mobile-nav-link flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-bold text-zinc-800 hover:bg-emerald-50/80 hover:text-[#0B7D4E] transition-all"
+      >
+        <span class="flex items-center gap-2.5">
+          <span
+            class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100/60 text-[#0B7D4E]"
+          >
+            <svg
+              class="h-3.5 w-3.5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              stroke-width="2.2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              ></path>
+            </svg>
+          </span>
+          <span>Biaya Sistem</span>
+        </span>
+      </a>
+    </nav>
+  </div>
 </header>
+
+<!-- Backdrop Halus saat Menu Mobile Terbuka -->
+<div
+  id="mobile-nav-backdrop"
+  class="hidden fixed inset-0 bg-black/25 backdrop-blur-[2px] z-40 md:hidden"
+  aria-hidden="true"
+>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const toggleBtn = document.getElementById("mobile-menu-toggle");
+    const panel = document.getElementById("mobile-nav-panel");
+    const backdrop = document.getElementById("mobile-nav-backdrop");
+    const hamburgerIcon = document.getElementById("hamburger-icon");
+    const closeIcon = document.getElementById("close-icon");
+    const navLinks = document.querySelectorAll(".mobile-nav-link");
+
+    if (!toggleBtn || !panel || !backdrop || !hamburgerIcon || !closeIcon) {
+      return;
+    }
+
+    const openMenu = () => {
+      panel.classList.remove("hidden");
+      backdrop.classList.remove("hidden");
+      hamburgerIcon.classList.add("hidden");
+      closeIcon.classList.remove("hidden");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.setAttribute("aria-label", "Tutup menu navigasi");
+    };
+
+    const closeMenu = () => {
+      panel.classList.add("hidden");
+      backdrop.classList.add("hidden");
+      hamburgerIcon.classList.remove("hidden");
+      closeIcon.classList.add("hidden");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.setAttribute("aria-label", "Buka menu navigasi");
+    };
+
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = !panel.classList.contains("hidden");
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    backdrop.addEventListener("click", closeMenu);
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = (link as HTMLAnchorElement).getAttribute("href");
+        closeMenu();
+
+        if (href && (href.startsWith("/#") || href.startsWith("#"))) {
+          const targetId = href.replace("/#", "").replace("#", "");
+          if (
+            window.location.pathname === "/" ||
+            window.location.pathname === ""
+          ) {
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              targetEl.scrollIntoView({ behavior: "smooth" });
+              history.pushState(null, "", "#" + targetId);
+            }
+          }
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !panel.classList.contains("hidden")) {
+        closeMenu();
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupMobileMenu);
+  } else {
+    setupMobileMenu();
+  }
+  document.addEventListener("astro:page-load", setupMobileMenu);
+</script>
