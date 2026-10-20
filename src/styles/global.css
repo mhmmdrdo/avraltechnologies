@@ -47,9 +47,30 @@
   --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
   --text-lead--line-height: 1.65;
 
-  --text-body: 1.0625rem; /* Minimal 17px untuk kenyamanan baca */
-  --text-body--line-height: 1.7;
+  --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+
+  /* shadcn semantic tokens */
+  --color-background: #FBFBFA;
+  --color-foreground: #141416;
+  --color-primary: #141416;
+  --color-primary-foreground: #FFFFFF;
+  --color-secondary: #F3F3EE;
+  --color-secondary-foreground: #141416;
+  --color-muted: #F3F3EE;
+  --color-muted-foreground: #52525B;
+  --color-accent: #F3F3EE;
+  --color-accent-foreground: #141416;
+  --color-destructive: #EF4444;
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: #E2E2DC;
+  --color-input: #D4D4CE;
+  --color-ring: #141416;
 }
+
+.aspect-4\/5 {
+  aspect-ratio: 4 / 5;
+}
+
 
 /* ==========================================================================
    Aturan Dasar & Aksesibilitas

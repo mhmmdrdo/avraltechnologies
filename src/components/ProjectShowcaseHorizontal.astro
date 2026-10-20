@@ -13,11 +13,11 @@ const { projects } = Astro.props;
 const displayProjects = [...projects, ...projects];
 ---
 
-<div class="relative w-full overflow-hidden bg-[#F7F7F4] py-4 sm:py-8">
+<div class="relative w-full overflow-hidden bg-[#F7F7F4] pt-1 pb-6 sm:pt-2 sm:pb-8">
   <!-- Wadah Rel Horizontal Scroll -->
   <div
     id="horizontal-scroll-container"
-    class="relative w-full cursor-grab active:cursor-grabbing overflow-x-auto scrollbar-none py-2 px-4 sm:px-8"
+    class="relative w-full cursor-grab active:cursor-grabbing overflow-x-auto scrollbar-none py-1.5 px-4 sm:px-8"
     style="scroll-behavior: auto; -webkit-overflow-scrolling: touch;"
   >
     <div
@@ -28,7 +28,7 @@ const displayProjects = [...projects, ...projects];
         displayProjects.map((project, index) => {
           const originalIndex = index % projects.length;
           return (
-            <div class="w-[310px] sm:w-[420px] lg:w-[460px] shrink-0">
+            <div class="w-[310px] sm:w-[420px] lg:w-[460px] shrink-0 flex flex-col">
               <ProjectShowcaseCard project={project} index={originalIndex} />
             </div>
           );

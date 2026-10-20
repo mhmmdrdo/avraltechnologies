@@ -12,12 +12,12 @@ const projectNumber = index + 1;
 
 <a
   href={`/project/${project.slug}`}
-  class="group relative flex flex-col rounded-2xl border-2 border-[#E2E2DC] bg-white text-[#141416] shadow-sm transition-all duration-300 hover:border-emerald-600 hover:shadow-xl overflow-hidden cursor-pointer block no-underline focus:outline-none focus:ring-2 focus:ring-emerald-500"
+  class="group relative flex h-full w-full flex-1 flex-col rounded-2xl border-2 border-[#E2E2DC] bg-white text-[#141416] shadow-sm transition-all duration-300 hover:border-emerald-600 hover:shadow-xl overflow-hidden cursor-pointer no-underline focus:outline-none focus:ring-2 focus:ring-emerald-500"
   aria-label={`Buka detail dan video demo ${project.title}`}
 >
   <!-- Baris Atas Kategori & Label Proyek -->
   <div
-    class="flex flex-wrap items-center justify-between border-b border-[#E2E2DC] bg-[#FAF9F6] px-5 py-3.5 text-sm"
+    class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#FAF9F6] px-5 py-3.5 text-sm shrink-0 min-h-[52px]"
   >
     <div class="flex items-center gap-2.5">
       <span
@@ -29,28 +29,11 @@ const projectNumber = index + 1;
         {project.businessType}
       </span>
     </div>
-
-    <!-- Lencana Status Video Demo -->
-    <div>
-      {
-        project.video ? (
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
-            <span class="h-2 w-2 rounded-full bg-emerald-600" />
-            <span>Ada Video Demo </span>
-          </span>
-        ) : (
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-            <span class="h-2 w-2 rounded-full bg-amber-600 animate-dot-pulse" />
-            <span>Video Sedang Disiapkan</span>
-          </span>
-        )
-      }
-    </div>
   </div>
 
   <!-- Pratinjau Tampilan Sistem / Video Thumbnail yang Terang & Nyata -->
   <div
-    class="relative aspect-[16/9] w-full overflow-hidden bg-zinc-100 border-b border-[#E2E2DC]"
+    class="relative aspect-[16/9] w-full overflow-hidden bg-zinc-100 border-b border-[#E2E2DC] shrink-0"
   >
     <img
       src={`/images/thumb-${project.slug}.webp`}
@@ -66,7 +49,7 @@ const projectNumber = index + 1;
 
   <!-- Isi Keterangan: Bahasa Manusia, Jelas & Berukuran Minimal 16px -->
   <div class="flex flex-1 flex-col justify-between p-6 sm:p-7">
-    <div>
+    <div class="flex flex-1 flex-col">
       <h3
         class="font-sans text-xl sm:text-2xl font-extrabold tracking-tight text-[#141416] group-hover:text-[#0B7D4E] transition-colors"
       >

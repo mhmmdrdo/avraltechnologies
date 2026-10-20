@@ -50,9 +50,7 @@ const blocks = [
   description={`${project.cardLine} Lihat contoh sistem ${project.businessType} yang dibuat ${site.brand}.`}
   image={`/images/thumb-${project.slug}.webp`}
 >
-  <div
-    class="mx-auto w-full max-w-[90rem] border-x border-[#E2E2DC] bg-[#FBFBFA] pb-24 sm:pb-0"
-  >
+  <div class="w-full bg-[#FBFBFA] pb-24 sm:pb-0">
     <!-- Baris Navigasi Kembali (Responsif di Layar Kecil) -->
     <div
       class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-2.5 sm:px-8 sm:py-3 text-xs sm:text-sm"
@@ -195,10 +193,6 @@ const blocks = [
                 <p class="font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
                   {block.text}
                 </p>
-              </div>
-
-              <div class="mt-6 sm:mt-8 pt-3 sm:pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800">
-                ✓ Telah Diterapkan
               </div>
             </div>
           ))
