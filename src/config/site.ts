@@ -24,7 +24,7 @@ export const site = {
    * dan menampilkan email yang tidak aktif hanya membuat calon klien
    * hesitate menghubungi.
    *
-   * Kalau nanti sudah ada email, isi di sini — bagian "Hubungi Kami"
+   * Kalau nanti sudah ada email, isi di sini, bagian "Hubungi Kami"
    * di footer akan muncul otomatis dengan sendirinya.
    */
   email: '',

@@ -17,21 +17,36 @@ import {
 const steps = [
   {
     idx: '01',
-    title: 'Ceritakan usaha Anda lewat WhatsApp',
-    description: 'Cukup kirim pesan singkat tentang kendala pencatatan yang Anda alami saat ini.',
+    title: 'Ceritakan kendala usaha Anda',
+    description: 'Kirimkan contoh nota, format buku tulis, atau tabel Excel yang biasa Anda pakai lewat WhatsApp.',
     tag: 'Langkah Pertama',
   },
   {
     idx: '02',
-    title: 'Kami siapkan contoh yang sesuai kebutuhan',
-    description: 'Kami buatkan simulasi tampilan sederhana yang langsung bisa Anda coba dan nilai sendiri.',
+    title: 'Coba simulasi tampilan dalam 3 hari kerja',
+    description: 'Kami siapkan contoh awal sistem yang sudah disesuaikan dengan alur Anda. Anda bisa langsung mencoba dan memberi masukan.',
     tag: 'Langkah Kedua',
   },
   {
     idx: '03',
-    title: 'Sistem dipakai dan kami dampingi sampai lancar',
-    description: 'Kami ajarkan pelan-pelan sampai Anda dan karyawan terbiasa menggunakannya tanpa bingung.',
+    title: 'Sistem online dan kami dampingi sampai lancar',
+    description: 'Setelah semua fitur disetujui, sistem dihubungkan ke alamat website usaha Anda. Kami ajarkan cara pakainya ke Anda dan tim kasir sampai terbiasa.',
     tag: 'Langkah Ketiga',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Apakah harus beli komputer atau ganti HP baru?',
+    a: 'Tidak perlu. Sistem ini berbasis web, cukup dibuka lewat aplikasi browser (seperti Google Chrome) di HP Android, iPhone, tablet kasir, atau laptop yang sudah Anda miliki di tempat usaha.',
+  },
+  {
+    q: 'Bisa dicoba dulu sebelum bayar lunas?',
+    a: 'Bisa. Anda cukup membayar DP 20% di awal. Pelunasan baru dilakukan setelah sistem selesai dibangun dan Anda sudah mengujinya langsung.',
+  },
+  {
+    q: 'Apakah data catatan usaha bisa disimpan sendiri?',
+    a: 'Bisa. Data penjualan, stok barang, dan catatan kas adalah milik usaha Anda seutuhnya. Anda bisa mengunduh seluruh rekapan ke file Excel kapan saja hanya dengan satu klik.',
   },
 ];
 
@@ -42,7 +57,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
 
 <BaseLayout
   title={`${site.brand} - Sistem Digital untuk Pemilik Usaha`}
-  description="Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai: catat stok, kasir, dan laporan harian bisa dipantau dari HP. Gratis konsultasi lewat WhatsApp."
+  description="Jasa pembuatan sistem manajemen data dan pencatatan operasional khusus untuk pemilik usaha. Alur sistem disesuaikan dengan cara kerja Anda, dipantau langsung dari HP."
 >
   <!-- Kontainer Utama: Berlatar Hangat, Bersih, dan Berstruktur Rapi -->
   <div class="mx-auto w-full max-w-[90rem] border-x border-[#E2E2DC] bg-[#FBFBFA]">
@@ -65,13 +80,14 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
             <!-- Judul Utama (Responsif di Semua Ukuran Layar HP) -->
             <div class="mb-4 sm:mb-6">
               <h1 class="gsap-hero-reveal font-sans text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#141416] leading-[1.15]">
-                Masih catat stok dan penjualan <span class="relative inline-block align-baseline translate-y-[0.11em] [clip-path:inset(-0.15em_0_-0.15em_0)] min-w-[3.6ch] sm:min-w-[4ch]"><span id="hero-rotating-text" class="inline-block text-[#0B7D4E]">di buku</span></span>?
+                <span class="block">Masih mengurus pencatatan usaha</span>
+                <span class="relative inline-block align-baseline translate-y-[0.08em] [clip-path:inset(-0.15em_0_-0.15em_0)]"><span id="hero-rotating-text" class="inline-block text-[#0B7D4E]">di buku tulis?</span></span>
               </h1>
             </div>
 
             <!-- Subheadline Ramah & Menenangkan -->
             <p class="gsap-hero-reveal font-sans text-base sm:text-xl text-[#3F3F46] leading-relaxed max-w-2xl font-medium">
-              Kami bantu rapikan usaha Anda dengan sistem yang mudah dipakai, supaya Anda tahu untung rugi setiap hari.
+              Banyak pemilik usaha lelah mencatat nota manual dan merapikan rumus Excel yang sering berantakan. Kami buatkan sistem berbasis web yang mengikuti cara kerja usaha Anda, supaya pembukuan rapi dan bisa dipantau langsung dari ponsel.
             </p>
           </div>
 
@@ -104,8 +120,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
               </a>
             </div>
 
-            <!-- Keterangan Transparansi Biaya & Domain (Ramah Pemilik Usaha) -->
-            
+           
           </div>
         </div>
 
@@ -131,24 +146,22 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
       <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
         <div class="flex items-center gap-2 sm:gap-2.5">
           <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#1E4E8C] text-xs font-bold text-white shrink-0">1</span>
-          <span class="text-sm sm:text-lg">Cocok untuk usaha Anda</span>
+          <span class="text-sm sm:text-lg">Cocok untuk berbagai usaha</span>
         </div>
-        <span class="hidden sm:inline-block text-xs font-bold text-zinc-500">
-          Mengikuti Cara Kerja Usaha Anda
-        </span>
+       
       </div>
 
       <!-- Pengantar Sektor Usaha -->
       <div class="p-4 sm:p-8 lg:p-10 border-b border-[#E2E2DC] bg-white">
         <div class="max-w-3xl">
           <span class="text-xs font-bold uppercase tracking-wider text-blue-900 bg-blue-50 px-2.5 py-1 rounded-md inline-block">
-            Jenis Usaha yang Biasa Kami Bantu
+            Fleksibel untuk Berbagai Bidang
           </span>
           <h2 class="mt-2 font-sans text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#141416]">
-            Sistem untuk berbagai alur usaha
+            Sistem dibuat mengikuti kebiasaan kerja di tempat Anda
           </h2>
           <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
-            Setiap jenis usaha punya kebiasaan kerja yang berbeda. Kami sesuaikan sistem agar cocok dengan operasional nyata Anda tanpa memaksa Anda mengubah cara kerja.
+            Aplikasi pasaran sering kali kaku dan memaksa Anda mengubah alur yang sudah berjalan. Kami merancang sistem dari nol berdasarkan operasional nyata di tempat Anda, sehingga Anda dan karyawan tidak perlu bingung beradaptasi.
           </p>
         </div>
       </div>
@@ -217,11 +230,6 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
                   ))}
                 </div>
               </div>
-
-              <div class="mt-6 pt-3.5 border-t border-[#E2E2DC] flex items-center justify-between text-xs font-bold text-emerald-800">
-                
-                <span>✓ Alur Kerja Disesuaikan</span>
-              </div>
             </div>
           ))
         }
@@ -246,11 +254,11 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
             </div>
 
             <h3 class="font-sans text-xl sm:text-2xl font-black tracking-tight text-[#141416]">
-              Punya jenis usaha lainnya?
+              Bidang usaha Anda belum tercantum di sini?
             </h3>
 
             <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
-              Bengkel, salon, binatu, agen distribusi, atau usaha keluarga. Kami buatkan alur sistem yang mengikuti cara kerja Anda sehari-hari.
+              Bengkel, salon, binatu, ekspedisi, agen distribusi, atau usaha keluarga. Apa pun alur kerja yang sedang berjalan di tempat Anda, kami bisa buatkan sistem yang cocok.
             </p>
 
             <div class="mt-4 flex flex-wrap gap-1.5">
@@ -291,10 +299,10 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
       <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#EFEFE8] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
         <div class="flex items-center gap-2 sm:gap-2.5">
           <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#0B7D4E] text-xs font-bold text-white shrink-0">2</span>
-          <span class="text-sm sm:text-lg">Apa yang Anda dapatkan</span>
+          <span class="text-sm sm:text-lg">Hasil yang Anda rasakan</span>
         </div>
         <span class="hidden sm:inline-block text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-300 px-3 py-1 rounded-full">
-          3 Perubahan Nyata di Toko
+          Hasil Nyata Setelah Sistem Dipakai
         </span>
       </div>
 
@@ -302,13 +310,13 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
       <div class="p-4 sm:p-8 lg:p-10 border-b border-[#E2E2DC] bg-white">
         <div class="max-w-3xl">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
-            Manfaat Harian
+            Hasil Pemakaian
           </span>
           <h2 class="mt-2 font-sans text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#141416]">
-            3 hal yang langsung terasa di usaha Anda
+            Perubahan yang langsung terasa saat sistem mulai dipakai
           </h2>
           <p class="mt-2 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
-            Sistem dibuat ringkas supaya Anda langsung bisa memeriksa omzet dan stok setiap hari tanpa perlu belajar rumus rumit.
+            Sistem dibuat ringkas agar Anda bisa memantau pergerakan transaksi dan stok harian dengan tenang, tanpa perlu rumus rumit atau menghitung nota manual.
           </p>
         </div>
       </div>
@@ -429,7 +437,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
           <span class="text-sm sm:text-lg">Alur Pengerjaan</span>
         </div>
         <span class="hidden sm:inline-block text-xs font-bold text-zinc-500">
-          3 Tahap Sederhana
+          Alur Pengerjaan Jelas
         </span>
       </div>
 
@@ -440,23 +448,23 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
         <div class="p-5 sm:p-8 lg:col-span-5 lg:p-14">
           <div class="lg:sticky lg:top-28 lg:self-start">
             <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
-              3 Langkah Mudah
+              Tahapan Pengerjaan
             </span>
 
             <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
-              Bagaimana caranya
+              Tahapan pengerjaan sistem
             </h2>
 
             <p class="mt-3 sm:mt-4 font-sans text-base sm:text-xl leading-relaxed text-[#3F3F46]">
-              Mulai dari obrolan singkat di WhatsApp sampai sistem siap dipakai di toko.
+              Proses pengerjaan rata-rata memakan waktu 1 hingga 3 minggu sampai sistem benar-benar siap dipakai di tempat usaha Anda.
             </p>
 
             <div class="mt-6 sm:mt-8 rounded-xl border-2 border-emerald-200 bg-emerald-50/70 p-4 sm:p-5">
               <strong class="block text-emerald-950 text-sm sm:text-base mb-1">
-                Didampingi langsung:
+                Didampingi sampai lancar:
               </strong>
               <p class="text-xs sm:text-sm text-emerald-900 leading-relaxed">
-                Kami pandu pelan-pelan sampai Anda dan karyawan terbiasa memakainya sehari-hari.
+                Kami pandu Anda dan karyawan cara memakainya sampai terbiasa, tanpa ditinggal setelah selesai dibuat.
               </p>
             </div>
           </div>
@@ -525,13 +533,13 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
       <div class="p-5 sm:p-10 lg:p-14 border-b border-[#E2E2DC] bg-white">
         <div class="max-w-3xl">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
-            Perkiraan Biaya
+            Transparansi Biaya
           </span>
           <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
-            Berapa perkiraan biaya pembuatannya?
+            Berapa perkiraan biayanya?
           </h2>
           <p class="mt-3 font-sans text-sm sm:text-lg leading-relaxed text-[#3F3F46]">
-            Biaya pembuatan sistem mulai dari Rp 3.000.000, sudah termasuk nama domain dan sewa server untuk 1 tahun pertama. Sistem menjadi milik usaha Anda seutuhnya tanpa biaya langganan aplikasi bulanan.
+            Biaya pembuatan sistem mulai dari Rp 3.000.000, sudah termasuk nama domain website dan sewa server untuk satu tahun pertama. Sistem menjadi hak milik usaha Anda seutuhnya, tanpa biaya langganan aplikasi bulanan.
           </p>
         </div>
       </div>
@@ -551,20 +559,18 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
               Mulai Rp 3 Juta
             </div>
             <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
-              Harga bergantung pada fitur dan kelengkapan sistem
+              Hak milik penuh, tanpa biaya langganan bulanan
             </div>
 
             <p class="mt-4 text-xs sm:text-sm leading-relaxed text-[#3F3F46]">
-              Besaran biaya disesuaikan dengan fitur yang Anda perlukan. Nilai akhir disepakati bersama sebelum pengerjaan dimulai.
+              Besaran biaya disesuaikan dengan alur kerja dan kelengkapan fitur yang Anda butuhkan. Semua rincian biaya disepakati di awal sebelum pengerjaan dimulai.
             </p>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800 flex items-center gap-1.5">
-            <span>✓ Tanpa biaya aplikasi bulanan</span>
-          </div>
+          
         </div>
 
-        <!-- Kartu 2: Skema Pembayaran Aman (DP 30%) -->
+        <!-- Kartu 2: Skema Pembayaran Aman (DP 20%) -->
         <div class="gsap-card-item p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-[#FAF9F5]">
           <div>
             <div class="flex items-center justify-between mb-3">
@@ -576,17 +582,15 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
               DP 20% di Awal
             </div>
             <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
-              Pelunasan setelah sistem siap dipakai
+              Pelunasan setelah Anda mencoba sistemnya
             </div>
 
             <p class="mt-4 text-xs sm:text-sm leading-relaxed text-[#3F3F46]">
-              Setelah fitur disepakati, pembayaran DP 20% sebagai tanda jadi pengerjaan. Pelunasan dilakukan setelah sistem selesai diuji dan Anda merasa cocok.
+              Setelah alur dan tampilan disepakati, pembayaran DP 20% menjadi tanda mulai pengerjaan. Pelunasan baru dibayarkan saat sistem sudah selesai dan siap dipakai di tempat usaha Anda.
             </p>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-blue-800 flex items-center gap-1.5">
-            <span>✓ Diuji dulu sebelum pelunasan</span>
-          </div>
+         
         </div>
 
         <!-- Kartu 3: Layanan Lengkap Termasuk Domain & Hosting -->
@@ -601,32 +605,30 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
               Termasuk Domain &amp; Server
             </div>
             <div class="text-xs sm:text-sm font-semibold text-zinc-500 mt-1">
-              Aktif 1 Tahun Pertama
+              Aktif dan siap pakai selama 1 tahun pertama
             </div>
 
             <ul class="mt-4 space-y-2 text-xs sm:text-sm text-[#3F3F46]">
               <li class="flex items-start gap-2">
                 <span class="text-emerald-700 font-bold shrink-0">✓</span>
-                <span>Domain dan server aktif 1 tahun (langsung online dan siap pakai)</span>
+                <span>Alamat website dan server aktif satu tahun pertama tanpa biaya tambahan</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-700 font-bold shrink-0">✓</span>
-                <span>Bisa dibuka lewat HP kasir maupun laptop pribadi</span>
+                <span>Bisa diakses dari ponsel Android, iPhone, tablet kasir, atau laptop</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-700 font-bold shrink-0">✓</span>
-                <span>Panduan langsung sampai Anda dan tim lancar memakainya</span>
+                <span>Pendampingan pemakaian langsung sampai Anda dan tim terbiasa</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-700 font-bold shrink-0">✓</span>
-                <span>Bantuan teknis jika ada kendala saat operasional berjalan</span>
+                <span>Bantuan teknis jika terjadi kendala saat operasional harian berjalan</span>
               </li>
             </ul>
           </div>
 
-          <div class="mt-6 pt-4 border-t border-[#E2E2DC] text-xs font-bold text-emerald-800 flex items-center gap-1.5">
-            <span>✓ Bantuan pemakaian harian</span>
-          </div>
+         
         </div>
 
       </div>
@@ -640,6 +642,90 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
     <!-- Garis Divider GSAP -->
     <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
 
+    <!-- =========================================================================
+         BAGIAN 5: TANYA JAWAB (Hal yang Sering Ditanyakan Pemilik Usaha)
+         ========================================================================= -->
+    <section id="tanya-jawab" class="scroll-mt-16 bg-[#FBFBFA]">
+      
+      <!-- Sub-bar Judul Bagian -->
+      <div class="flex items-center justify-between border-b border-[#E2E2DC] bg-[#F7F7F4] px-4 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold text-[#141416]">
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-[#141416] text-xs font-bold text-white shrink-0">5</span>
+          <span class="text-sm sm:text-lg">Tanya Jawab</span>
+        </div>
+        <span class="hidden sm:inline-block text-xs font-bold text-zinc-500">
+          Hal yang Sering Ditanyakan
+        </span>
+      </div>
+
+      <!-- Header Bagian Tanya Jawab -->
+      <div class="p-5 sm:p-10 lg:p-14 border-b border-[#E2E2DC] bg-white">
+        <div class="max-w-3xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
+            Pertanyaan Umum
+          </span>
+          <h2 class="mt-2.5 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]">
+            Hal yang sering ditanyakan pemilik usaha
+          </h2>
+          <p class="mt-3 font-sans text-sm sm:text-lg leading-relaxed text-[#3F3F46]">
+            Berikut beberapa pertanyaan seputar perangkat, cara pembayaran, dan kepemilikan data yang biasa ditanyakan sebelum mulai bekerja sama.
+          </p>
+        </div>
+      </div>
+
+      <!-- Daftar Tanya Jawab (Format Akordeon Bersih & Ringan) -->
+      <div class="divide-y divide-[#E2E2DC] bg-white">
+        {
+          faqs.map((faq, index) => (
+            <details class="group p-5 sm:p-7 lg:p-8 transition-colors hover:bg-[#FAF9F5]">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-base sm:text-xl font-bold text-[#141416] select-none">
+                <span class="flex items-center gap-3">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-extrabold text-zinc-600 group-open:bg-[#0B7D4E] group-open:text-white transition-colors">
+                    {index + 1}
+                  </span>
+                  <span>{faq.q}</span>
+                </span>
+                <span class="text-xl font-bold text-zinc-400 group-open:rotate-45 group-open:text-[#0B7D4E] transition-transform shrink-0">
+                  +
+                </span>
+              </summary>
+              <p class="mt-4 pl-10 font-sans text-sm sm:text-base leading-relaxed text-[#3F3F46]">
+                {faq.a}
+              </p>
+            </details>
+          ))
+        }
+      </div>
+
+      <!-- Kotak Ajakan Diskusi Santai di Bawah FAQ -->
+      <div class="p-5 sm:p-8 lg:p-10 border-t border-[#E2E2DC] bg-[#FAF9F5]">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-sans text-base sm:text-lg font-bold text-[#141416]">
+              Punya pertanyaan lain yang belum terjawab di atas?
+            </h3>
+            <p class="text-xs sm:text-sm text-zinc-600 mt-1">
+              Ceritakan alur usaha Anda lewat WhatsApp. Kami bantu jelaskan bagaimana sistem bisa menyederhanakannya.
+            </p>
+          </div>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa
+            data-wa-source="faq-inquiry"
+            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#0B7D4E] hover:bg-[#08613C] px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white transition-all shadow-xs"
+          >
+            <span>Tanyakan di WhatsApp</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Garis Divider GSAP -->
+    <div class="gsap-line-x h-[2px] w-full bg-[#E2E2DC]"></div>
 
   </div>
 </BaseLayout>
@@ -651,7 +737,7 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
     const textEl = document.getElementById('hero-rotating-text');
     if (!textEl) return;
 
-    const phrases = ['di buku', 'di Excel'];
+    const phrases = ['di buku tulis?', 'di Excel?'];
     let index = 0;
 
     const intervalId = setInterval(() => {
