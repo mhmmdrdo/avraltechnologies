@@ -5,6 +5,8 @@
 export const site = {
   brand: 'Avral Tech',
   tagline: 'Web • Mobile • Data Management',
+  address: 'Jl. Bata No.91 Taman Karya, Kecamatan Tampan, Pekanbaru, Riau',
+  city: 'Pekanbaru, Riau',
 
   /**
    * Nomor WhatsApp Business dalam format INTERNASIONAL:
@@ -28,6 +30,7 @@ export const site = {
   email: '',
 
   hours: 'Senin - Jumat, 08.00 - 20.00 WIB',
+  weekendHours: 'Sabtu, 09.00 - 17.00 WIB',
   replyTime: 'Gratis, tanpa kewajiban. Biasanya kami balas dalam hitungan menit.',
 
   /**

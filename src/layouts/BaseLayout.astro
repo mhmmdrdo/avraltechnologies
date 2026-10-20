@@ -72,6 +72,28 @@ const tracking = trackingScript(site.metaPixelId);
     />
 
     {tracking && <script is:inline set:html={tracking} />}
+
+    <!-- Schema Markup: Local Business / Professional Service -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": site.brand,
+        "description": description,
+        "url": canonical,
+        "telephone": `+${site.whatsapp}`,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Jl. Bata No.91 Taman Karya, Kecamatan Tampan",
+          "addressLocality": "Pekanbaru",
+          "addressRegion": "Riau",
+          "addressCountry": "ID"
+        },
+        "openingHours": "Mo-Fr 08:00-20:00"
+      })}
+    />
   </head>
 
   <body

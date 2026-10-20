@@ -10,7 +10,9 @@ const contactWaHref = waLink(DEFAULT_WA_MESSAGE);
 <footer class="w-full border-t-2 border-[#E2E2DC] bg-[#FAF9F5] text-[#141416]">
   <!-- Pre-Footer CTA Block -->
   <div class="border-b border-[#E2E2DC] py-16 sm:py-20">
-    <div class="gsap-prefooter-reveal mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <div
+      class="gsap-prefooter-reveal mx-auto max-w-4xl px-4 text-center sm:px-6"
+    >
       <div
         class="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-4 py-1.5 text-sm font-bold text-emerald-900"
       >
@@ -61,11 +63,13 @@ const contactWaHref = waLink(DEFAULT_WA_MESSAGE);
     <div
       class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E2DC] border-b border-[#E2E2DC]"
     >
-      <!-- Kolom 1: Brand & Keterangan -->
+      <!-- Kolom 1: Brand & Keunggulan Layanan -->
       <div class="p-8 lg:p-10 flex flex-col justify-between">
         <div>
           <div class="flex items-center gap-3">
-            <div class="relative flex h-10 w-10 items-center justify-center shrink-0">
+            <div
+              class="relative flex h-10 w-10 items-center justify-center shrink-0"
+            >
               <img
                 src="/images/logo-mark.png"
                 alt={`Logo ${site.brand}`}
@@ -80,42 +84,70 @@ const contactWaHref = waLink(DEFAULT_WA_MESSAGE);
               {site.brand}
             </span>
           </div>
-          <p class="mt-3 text-sm font-bold text-zinc-600">
+          <p class="mt-2 text-sm font-bold text-zinc-600">
             {site.tagline}
           </p>
+
+          <p
+            class="mt-4 text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed"
+          >
+            Membantu pemilik toko, klinik, koperasi, dan UMKM merapikan
+            pembukuan dan stok agar usaha berjalan lebih tenang.
+          </p>
+
+          <!-- 3 Poin Keunggulan Sistem -->
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-zinc-700">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-700 font-bold shrink-0">✓</span>
+              <span>Sistem sekali bayar &amp; jadi hak milik penuh</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-700 font-bold shrink-0">✓</span>
+              <span>Pendampingan pemakaian sampai tim lancar</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-700 font-bold shrink-0">✓</span>
+              <span>Bisa dibuka lewat HP kasir &amp; laptop toko</span>
+            </li>
+          </ul>
         </div>
-        <p class="mt-6 text-sm text-zinc-600 font-sans leading-relaxed">
-          Membantu pemilik toko, klinik, koperasi, dan UMKM merapikan pembukuan
-          dan stok agar usaha berjalan lebih tenang.
-        </p>
       </div>
 
-      <!-- Kolom 2: Kontak -->
+      <!-- Kolom 2: Kontak & Alamat -->
       <div class="p-8 lg:p-10 flex flex-col justify-between bg-white">
         <div>
           <span
             class="text-xs font-bold text-zinc-400 uppercase tracking-wider"
           >
-            Kontak Resmi
+            Kontak &amp; Alamat
           </span>
           <h3 class="mt-1 font-sans text-xl font-extrabold text-[#141416]">
             Hubungi Kami
           </h3>
-          <div class="mt-4 space-y-2">
-            <a
-              href={contactWaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-wa
-              data-wa-source="footer-contact"
-              class="group inline-flex items-center gap-2.5 text-lg font-bold text-[#0B7D4E] hover:underline"
-            >
-              <span>{site.whatsappDisplay}</span>
-              <span>↗</span>
-            </a>
+          <div class="mt-4 space-y-3.5">
+            <div>
+              <span
+                class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1"
+                >WhatsApp Resmi</span
+              >
+              <a
+                href={contactWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa
+                data-wa-source="footer-contact"
+                class="group inline-flex items-center gap-2 text-lg font-bold text-[#0B7D4E] hover:underline"
+              >
+                <span>{site.whatsappDisplay}</span>
+                <span>↗</span>
+              </a>
+            </div>
             {
               site.email && (
                 <div>
+                  <span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">
+                    Email
+                  </span>
                   <a
                     href={`mailto:${site.email}`}
                     class="text-sm text-zinc-600 hover:underline"
@@ -125,16 +157,23 @@ const contactWaHref = waLink(DEFAULT_WA_MESSAGE);
                 </div>
               )
             }
+            {
+              site.address && (
+                <div class="pt-3 border-t border-zinc-100">
+                  <span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">
+                    Alamat Kantor
+                  </span>
+                  <p class="text-xs sm:text-sm text-zinc-700 leading-relaxed font-medium">
+                    {site.address}
+                  </p>
+                </div>
+              )
+            }
           </div>
         </div>
-        <span
-          class="mt-6 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-md inline-block w-fit"
-        >
-          ● Balas Cepat via WhatsApp
-        </span>
       </div>
 
-      <!-- Kolom 3: Jam Kerja -->
+      <!-- Kolom 3: Jam Layanan & Konsultasi -->
       <div class="p-8 lg:p-10 flex flex-col justify-between">
         <div>
           <span
@@ -145,27 +184,33 @@ const contactWaHref = waLink(DEFAULT_WA_MESSAGE);
           <h3 class="mt-1 font-sans text-xl font-extrabold text-[#141416]">
             Waktu Konsultasi
           </h3>
-          <p class="mt-4 text-base font-bold text-[#141416]">
-            {site.hours}
-          </p>
+
+          <!-- Jadwal Konsultasi Terstruktur -->
+          <div class="mt-4 space-y-2.5">
+            <div class="rounded-lg bg-zinc-50 border border-zinc-200/80 p-3">
+              <span
+                class="block text-xs font-bold text-zinc-500 uppercase tracking-wide"
+                >Hari Kerja</span
+              >
+              <p class="text-sm font-bold text-[#141416] mt-0.5">
+                {site.hours}
+              </p>
+            </div>
+
+            <div class="rounded-lg bg-zinc-50 border border-zinc-200/80 p-3">
+              <span
+                class="block text-xs font-bold text-zinc-500 uppercase tracking-wide"
+                >Akhir Pekan</span
+              >
+              <p class="text-sm font-bold text-[#141416] mt-0.5">
+                {site.weekendHours}
+              </p>
+            </div>
+          </div>
         </div>
-        <p class="mt-6 text-xs text-zinc-500">
-          {site.replyTime}
-        </p>
       </div>
     </div>
 
     <!-- Bar Bawah Hak Cipta -->
-    <div
-      class="flex flex-col sm:flex-row items-center justify-between px-8 py-5 text-sm text-zinc-500 gap-2"
-    >
-      <div>
-        &copy; {year}
-        {site.brand}. Hak cipta dilindungi undang-undang.
-      </div>
-      <div class="font-medium text-xs text-zinc-500">
-        Solusi IT &amp; Manajemen Data Ramah Pemilik Usaha
-      </div>
-    </div>
   </div>
 </footer>
