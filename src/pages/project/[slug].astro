@@ -420,6 +420,8 @@ const blocks = [
     initProjectGSAP();
   }
 
+  document.addEventListener("astro:page-load", initProjectGSAP);
+
   window.addEventListener("load", () => {
     ScrollTrigger.refresh();
   });

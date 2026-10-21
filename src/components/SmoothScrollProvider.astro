@@ -31,7 +31,8 @@
     lenis.raf(time * 1000);
   });
 
-  gsap.ticker.lagSmoothing(0);
+  // Aktifkan lagSmoothing optimal GSAP agar animasi tetap halus saat beban CPU naik di ponsel
+  gsap.ticker.lagSmoothing(500, 33);
 
   // Intersepsi tautan anchor untuk scroll halus via Lenis
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -307,7 +308,83 @@
       stepItems[0]?.classList.add('active-step');
     }
 
-    // 6. Pre-Footer Reveal
+    // 6. Testimoni Reveal (Staggered Entrance dengan GSAP Timeline & ScrollTrigger)
+    const testimoniSection = document.getElementById('testimoni');
+    if (testimoniSection) {
+      const mm = gsap.matchMedia();
+
+      mm.add(
+        {
+          reduceMotion: '(prefers-reduced-motion: reduce)',
+        },
+        (context) => {
+          const { reduceMotion } = context.conditions as any;
+          if (reduceMotion) return;
+
+          const desktopCards = testimoniSection.querySelectorAll('.testimonial-card');
+          const mobileContainer = document.getElementById('testimoni-mobile-container');
+
+          const testimoniTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: testimoniSection,
+              start: 'top 82%',
+              once: true,
+            },
+            defaults: { ease: 'power2.out', duration: 0.75 },
+          });
+
+          testimoniTl
+            .fromTo(
+              '#testimoni-badge',
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.5 }
+            )
+            .fromTo(
+              '#testimoni-title',
+              { y: 25, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.6 },
+              '-=0.3'
+            )
+            .fromTo(
+              '#testimoni-desc',
+              { y: 20, autoAlpha: 0 },
+              { y: 0, autoAlpha: 1, duration: 0.55 },
+              '-=0.35'
+            );
+
+          if (desktopCards.length > 0) {
+            testimoniTl.fromTo(
+              desktopCards,
+              { y: 35, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.7,
+                stagger: 0.14,
+                ease: 'power2.out',
+              },
+              '-=0.25'
+            );
+          }
+
+          if (mobileContainer) {
+            testimoniTl.fromTo(
+              mobileContainer,
+              { y: 30, autoAlpha: 0 },
+              {
+                y: 0,
+                autoAlpha: 1,
+                duration: 0.7,
+                ease: 'power2.out',
+              },
+              '-=0.35'
+            );
+          }
+        }
+      );
+    }
+
+    // 7. Pre-Footer Reveal
     const preFooter = document.querySelector('.gsap-prefooter-reveal');
     if (preFooter) {
       gsap.fromTo(
@@ -338,6 +415,11 @@
   } else {
     setupGSAPAnimations();
   }
+
+  document.addEventListener('astro:page-load', () => {
+    setupGSAPAnimations();
+    ScrollTrigger.refresh();
+  });
 
   window.addEventListener('load', () => {
     ScrollTrigger.refresh();

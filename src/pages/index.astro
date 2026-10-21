@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero10 from "../components/ui/hero-10";
 import ProjectShowcaseHorizontal from "../components/ProjectShowcaseHorizontal.astro";
+import Testimonials from "../components/Testimonials.astro";
 import { site } from "../config/site";
 import { projects, DUMMY_DATA_NOTE } from "../data/projects";
 import { sectors } from "../data/sectors";
@@ -458,7 +459,12 @@ const whatsappHref = waLink(DEFAULT_WA_MESSAGE);
     </section>
 
     <!-- =========================================================================
-         BAGIAN 5: TRANSPARANSI BIAYA & INVESTASI SISTEM (Lead Qualification)
+         BAGIAN 5: TESTIMONI & BUKTI NYATA (Social Proof & Validasi Praktisi)
+         ========================================================================= -->
+    <Testimonials />
+
+    <!-- =========================================================================
+         BAGIAN 6: TRANSPARANSI BIAYA & INVESTASI SISTEM (Lead Qualification)
          Menegaskan Range Biaya Mulai 3 Juta, Sistem Sekali Bayar & Skema DP 30%
          ========================================================================= -->
     <section id="biaya" class="scroll-mt-16 bg-[#FBFBFA]">

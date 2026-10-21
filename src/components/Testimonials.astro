@@ -1,0 +1,510 @@
+---
+import { testimonials } from "../data/testimonials";
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .map((word) => word[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+---
+
+<section id="testimoni" class="scroll-mt-16 bg-[#FBFBFA] border-t border-[#E2E2DC] overflow-hidden">
+  <div class="p-5 sm:p-10 lg:p-14">
+    <!-- Header Section (Sesuai teks yang ditentukan pengguna) -->
+    <div class="max-w-3xl">
+      <span
+        id="testimoni-badge"
+        class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+        Testimoni
+      </span>
+
+      <h2
+        id="testimoni-title"
+        class="mt-3 font-sans text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#141416]"
+      >
+        Cerita dari pemilik usaha yang sudah memakai
+      </h2>
+
+      <p
+        id="testimoni-desc"
+        class="mt-2.5 font-sans text-sm sm:text-base lg:text-lg leading-relaxed text-[#3F3F46]"
+      >
+        Pengalaman langsung dari klien yang usahanya sudah berpindah dari catatan manual
+      </p>
+    </div>
+
+    <!-- =========================================================================
+         1. TAMPILAN DESKTOP (Layar Lebar >= 1024px): Grid 3 Kolom Seimbang
+         ========================================================================= -->
+    <div
+      id="testimoni-grid-desktop"
+      class="hidden lg:grid mt-10 grid-cols-3 gap-7 items-stretch"
+    >
+      {
+        testimonials.map((item) => {
+          const initials = getInitials(item.nama);
+
+          return (
+            <div
+              class="testimonial-card relative flex flex-col justify-between rounded-2xl border border-[#E2E2DC] bg-white p-7 shadow-xs hover:shadow-lg hover:border-emerald-300 transition-all duration-300 hover:-translate-y-1"
+            >
+              <div>
+                <!-- Ikon Kutipan -->
+                <div
+                  class="h-9 w-9 rounded-xl bg-[#F7F7F4] border border-[#E2E2DC] flex items-center justify-center text-[#0B7D4E] mb-4"
+                  aria-hidden="true"
+                >
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                  </svg>
+                </div>
+
+                <!-- Isi Testimoni Sesuai JSON -->
+                <blockquote class="font-sans text-base leading-relaxed text-[#141416]">
+                  &ldquo;{item.testimoni}&rdquo;
+                </blockquote>
+              </div>
+
+              <!-- Profil Pemberi Testimoni: Nama, Jabatan, Asal Sesuai JSON -->
+              <div class="mt-6 pt-5 border-t border-[#E2E2DC] flex items-center gap-3.5">
+                <div class="h-11 w-11 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-900 font-bold text-sm flex items-center justify-center shrink-0">
+                  {initials}
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-[#141416] text-base leading-tight truncate">
+                    {item.nama}
+                  </div>
+                  <div class="text-sm font-medium text-zinc-600 mt-0.5 truncate">
+                    {item.jabatan}
+                  </div>
+                  <div class="text-xs font-semibold text-[#0B7D4E] mt-0.5 truncate">
+                    {item.asal}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <!-- =========================================================================
+         2. TAMPILAN MOBILE & TABLET (< 1024px): Stacked Cards with Fan-Out
+         Hemat scrolling vertikal, interaktif dengan sentuhan layar & kursor
+         ========================================================================= -->
+    <div id="testimoni-mobile-container" class="block lg:hidden mt-3 sm:mt-6">
+      <!-- Area Panggung Tumpukan Kartu (Card Stack Stage) -->
+      <div class="relative w-full max-w-[430px] sm:max-w-[480px] mx-auto pt-3 sm:pt-6 pb-2 px-2 sm:px-4">
+        <!-- Container Kartu Bertumpuk -->
+        <div
+          id="card-stack-wrapper"
+          class="relative h-[270px] sm:h-[285px] w-full select-none cursor-pointer group touch-pan-y"
+          style="-webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;"
+          role="region"
+          aria-label="Tumpukan testimoni interaktif"
+        >
+          {
+            testimonials.map((item, idx) => {
+              const initials = getInitials(item.nama);
+
+              return (
+                <article
+                  class="stack-card absolute right-0 bottom-0 w-[calc(100%-36px)] sm:w-[calc(100%-48px)] h-[245px] rounded-2xl border border-[#E2E2DC] bg-white p-5 sm:p-6 shadow-md flex flex-col justify-between overflow-hidden cursor-pointer select-none touch-pan-y"
+                  style="-webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; will-change: transform, opacity;"
+                  data-stack-index={idx}
+                  aria-label={`Testimoni ${idx + 1} dari ${testimonials.length}: ${item.nama}`}
+                >
+                  <div>
+                    <!-- Ikon Kutipan & Nomor Urut Kartu -->
+                    <div class="flex items-center justify-between mb-3">
+                      <div
+                        class="h-8 w-8 rounded-lg bg-[#F7F7F4] border border-[#E2E2DC] flex items-center justify-center text-[#0B7D4E]"
+                        aria-hidden="true"
+                      >
+                        <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
+                          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                        </svg>
+                      </div>
+
+                      <span class="text-[11px] font-bold text-zinc-400 font-mono">
+                        0{idx + 1} / 0{testimonials.length}
+                      </span>
+                    </div>
+
+                    <!-- Isi Testimoni Sesuai JSON -->
+                    <blockquote class="font-sans text-xs sm:text-sm leading-relaxed text-[#141416] line-clamp-4">
+                      &ldquo;{item.testimoni}&rdquo;
+                    </blockquote>
+                  </div>
+
+                  <!-- Profil Pemberi Testimoni: Nama, Jabatan, Asal Sesuai JSON -->
+                  <div class="pt-3 border-t border-[#E2E2DC] flex items-center gap-3">
+                    <div class="h-9 w-9 rounded-full bg-emerald-100/80 border border-emerald-200 text-emerald-900 font-bold text-xs flex items-center justify-center shrink-0">
+                      {initials}
+                    </div>
+
+                    <div class="min-w-0 flex-1">
+                      <div class="font-bold text-[#141416] text-xs sm:text-sm leading-tight truncate">
+                        {item.nama}
+                      </div>
+                      <div class="text-[11px] font-medium text-zinc-600 mt-0.5 truncate">
+                        {item.jabatan}
+                      </div>
+                      <div class="text-[11px] font-semibold text-[#0B7D4E] mt-0.5 truncate">
+                        {item.asal}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+
+        <!-- Kontrol Interaktif: Tombol Navigasi & Indikator Titik -->
+        <div class="mt-4 sm:mt-6 flex items-center justify-between px-2">
+          <!-- Indikator Titik (Bisa Ditekan) -->
+          <div class="flex items-center gap-2" role="tablist" aria-label="Pilih kartu testimoni">
+            {
+              testimonials.map((_, idx) => (
+                <button
+                  type="button"
+                  class="stack-dot-btn h-2 w-2 rounded-full bg-zinc-300 focus:outline-hidden cursor-pointer transition-all duration-300 ease-out"
+                  style="-webkit-tap-highlight-color: transparent;"
+                  data-dot-index={idx}
+                  aria-label={`Lihat testimoni ke-${idx + 1}`}
+                />
+              ))
+            }
+          </div>
+
+          <!-- Petunjuk & Tombol Aksi Sentuh/Klik -->
+          <div class="flex items-center gap-2.5">
+            <span class="text-[11px] text-zinc-500 font-medium select-none hidden sm:inline">
+              Ketuk untuk berganti
+            </span>
+
+            <div class="flex items-center gap-1.5">
+              <button
+                id="stack-prev-btn"
+                type="button"
+                class="h-8 w-8 rounded-full border border-[#E2E2DC] bg-white hover:bg-emerald-50 text-zinc-700 hover:text-[#0B7D4E] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+                style="-webkit-tap-highlight-color: transparent; touch-action: manipulation;"
+                aria-label="Testimoni sebelumnya"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              <button
+                id="stack-next-btn"
+                type="button"
+                class="h-8 w-8 rounded-full border border-[#E2E2DC] bg-white hover:bg-emerald-50 text-zinc-700 hover:text-[#0B7D4E] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+                style="-webkit-tap-highlight-color: transparent; touch-action: manipulation;"
+                aria-label="Testimoni berikutnya"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Micro-Hint di Bawah Stack -->
+        <p class="mt-2 text-center text-[11px] text-zinc-500 flex items-center justify-center gap-1.5 sm:hidden">
+          <svg class="h-3.5 w-3.5 text-emerald-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+          </svg>
+          Sentuh atau geser kartu untuk membaca cerita lain
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Script Interaktivitas Stacked Cards (Card Deck & Fan-Out Animation Powered by GSAP) -->
+<script>
+  import gsap from 'gsap';
+
+  function initCardStack() {
+    const wrapper = document.getElementById('card-stack-wrapper');
+    if (!wrapper) return;
+
+    const cards = Array.from(wrapper.querySelectorAll<HTMLElement>('.stack-card'));
+    const dots = Array.from(document.querySelectorAll<HTMLElement>('.stack-dot-btn'));
+    const prevBtn = document.getElementById('stack-prev-btn');
+    const nextBtn = document.getElementById('stack-next-btn');
+
+    if (cards.length === 0) return;
+
+    let activeIndex = 0;
+    const total = cards.length;
+    let isFanned = false;
+    let isTransitioning = false;
+
+    // Deteksi prefers-reduced-motion untuk aksesibilitas
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hitung posisi visual untuk setiap kartu dengan GSAP (HANYA GPU-Accelerated Properties)
+    function updateStackPositions(immediate = false) {
+      cards.forEach((card, i) => {
+        // diff: 0 = depan (active), 1 = tengah (di belakang), 2 = paling belakang
+        const diff = (i - activeIndex + total) % total;
+
+        let targetX = 0;
+        let targetY = 0;
+        let targetRotate = 0;
+        let targetScale = 1;
+        let targetZIndex = 10;
+        let targetOpacity = 1;
+
+        if (diff === 0) {
+          // Kartu Paling Depan (Aktif & Terbaca Penuh)
+          targetX = isFanned ? 12 : 0;
+          targetY = isFanned ? 14 : 0;
+          targetRotate = isFanned ? 2 : 0;
+          targetScale = 1;
+          targetZIndex = 30;
+          targetOpacity = 1;
+          card.setAttribute('aria-hidden', 'false');
+          card.classList.add('shadow-lg', 'border-slate-300');
+          card.classList.remove('shadow-md', 'border-[#E2E2DC]');
+        } else if (diff === 1) {
+          // Kartu Tengah (Mengintip di Belakang)
+          targetX = isFanned ? -36 : -18;
+          targetY = isFanned ? -30 : -18;
+          targetRotate = isFanned ? -3.5 : -1.5;
+          targetScale = 0.96;
+          targetZIndex = 20;
+          targetOpacity = 0.94;
+          card.setAttribute('aria-hidden', 'true');
+          card.classList.add('shadow-md', 'border-[#E2E2DC]');
+          card.classList.remove('shadow-lg', 'border-slate-300');
+        } else {
+          // Kartu Paling Belakang
+          targetX = isFanned ? -72 : -36;
+          targetY = isFanned ? -60 : -36;
+          targetRotate = isFanned ? -6.5 : -3;
+          targetScale = 0.92;
+          targetZIndex = 10;
+          targetOpacity = 0.88;
+          card.setAttribute('aria-hidden', 'true');
+          card.classList.add('shadow-md', 'border-[#E2E2DC]');
+          card.classList.remove('shadow-lg', 'border-slate-300');
+        }
+
+        // Terapkan zIndex tepat waktu
+        card.style.zIndex = String(targetZIndex);
+
+        if (immediate || prefersReducedMotion) {
+          gsap.set(card, {
+            x: targetX,
+            y: targetY,
+            rotation: prefersReducedMotion ? 0 : targetRotate,
+            scale: targetScale,
+            opacity: targetOpacity,
+            force3D: true,
+          });
+        } else {
+          // Hanya animasikan transform & opacity yang 100% diproses di GPU Compositor Thread
+          gsap.to(card, {
+            x: targetX,
+            y: targetY,
+            rotation: targetRotate,
+            scale: targetScale,
+            opacity: targetOpacity,
+            duration: isFanned ? 0.38 : 0.45,
+            ease: isFanned ? 'power2.out' : 'back.out(1.2)',
+            overwrite: 'auto',
+            force3D: true,
+          });
+        }
+      });
+
+      // Update Tampilan Indikator Titik dengan CSS transition (Ringan tanpa layout recalculation GSAP)
+      dots.forEach((dot, i) => {
+        const isActive = i === activeIndex;
+        dot.classList.toggle('w-6', isActive);
+        dot.classList.toggle('w-2', !isActive);
+        dot.classList.toggle('bg-emerald-600', isActive);
+        dot.classList.toggle('bg-zinc-300', !isActive);
+      });
+    }
+
+    function goToCard(index: number) {
+      activeIndex = (index + total) % total;
+      updateStackPositions();
+    }
+
+    function nextCard() {
+      if (isTransitioning) return;
+      const currentCard = cards[activeIndex];
+
+      if (!prefersReducedMotion && currentCard) {
+        isTransitioning = true;
+        // Mikro-animasi: kartu depan meluncur sedikit ke samping kanan secara cepat dan snappy
+        gsap.to(currentCard, {
+          x: '+=20',
+          rotation: '+=2',
+          duration: 0.12,
+          ease: 'power2.out',
+          overwrite: 'auto',
+          onComplete: () => {
+            isTransitioning = false;
+            goToCard(activeIndex + 1);
+          },
+        });
+      } else {
+        goToCard(activeIndex + 1);
+      }
+    }
+
+    function prevCard() {
+      if (isTransitioning) return;
+      goToCard(activeIndex - 1);
+    }
+
+    // Interaksi Kursor / Pointer: Fan-out saat mouse hover ke area tumpukan kartu
+    wrapper.addEventListener('mouseenter', () => {
+      isFanned = true;
+      updateStackPositions();
+    });
+
+    wrapper.addEventListener('mouseleave', () => {
+      isFanned = false;
+      updateStackPositions();
+    });
+
+    // Interaksi Klik pada Kartu:
+    // - Jika klik kartu paling depan: putar ke kartu berikutnya (next card)
+    // - Jika klik kartu yang di belakang: angkat kartu tersebut langsung ke depan
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (idx === activeIndex) {
+          nextCard();
+        } else {
+          goToCard(idx);
+        }
+      });
+    });
+
+    // Navigasi via Tombol Prev / Next
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevCard();
+    });
+
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextCard();
+    });
+
+    // Navigasi via Titik Indikator
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goToCard(idx);
+      });
+    });
+
+    // Dukungan Gestur Sentuh & Swipe Ramah Performa (Tidak Mengganggu Scroll Halaman)
+    let startX = 0;
+    let startY = 0;
+    let isVerticalScroll = false;
+
+    wrapper.addEventListener(
+      'touchstart',
+      (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isVerticalScroll = false;
+      },
+      { passive: true }
+    );
+
+    wrapper.addEventListener(
+      'touchmove',
+      (e) => {
+        if (isVerticalScroll) return;
+        const currentX = e.touches[0].clientX;
+        const currentY = e.touches[0].clientY;
+        const diffX = Math.abs(currentX - startX);
+        const diffY = Math.abs(currentY - startY);
+
+        // Jika terdeteksi geser vertikal, abaikan agar scrolling website tidak berat
+        if (diffY > 8 && diffY > diffX) {
+          isVerticalScroll = true;
+          if (isFanned) {
+            isFanned = false;
+            updateStackPositions();
+          }
+        } else if (diffX > 15 && !isFanned) {
+          // Pengguna berniat menggeser kartu secara horizontal
+          isFanned = true;
+          updateStackPositions();
+        }
+      },
+      { passive: true }
+    );
+
+    wrapper.addEventListener(
+      'touchend',
+      (e) => {
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const deltaX = endX - startX;
+        const deltaY = endY - startY;
+
+        isFanned = false;
+
+        // Jika sapuan horizontal lebih besar dari threshold (35px) dan bukan scroll vertikal
+        if (!isVerticalScroll && Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          if (deltaX < 0) {
+            nextCard();
+          } else {
+            prevCard();
+          }
+        } else {
+          updateStackPositions();
+        }
+      },
+      { passive: true }
+    );
+
+    // Matikan contextmenu agar long-press / hold tidak memicu pop-up menu browser
+    wrapper.addEventListener('contextmenu', (e) => {
+      e.preventDefault();
+    });
+
+    wrapper.addEventListener(
+      'touchcancel',
+      () => {
+        isFanned = false;
+        updateStackPositions();
+      },
+      { passive: true }
+    );
+
+    // Set posisi awal secara instan (immediate) agar tidak ada FOUC
+    updateStackPositions(true);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCardStack);
+  } else {
+    initCardStack();
+  }
+
+  // Dukungan untuk View Transitions Astro
+  document.addEventListener('astro:page-load', initCardStack);
+</script>
