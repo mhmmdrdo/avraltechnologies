@@ -4,23 +4,23 @@ import { site } from '../config/site';
  * Pesan bawaan umum (sesuai PRD):
  */
 export const DEFAULT_WA_MESSAGE =
-  'Halo Avral Tech, saya tertarik konsultasi sistem untuk usaha saya. Usaha saya bergerak di bidang ___.';
+  'Halo Avral Technologies, saya tertarik konsultasi sistem untuk usaha saya. Usaha saya bergerak di bidang ___.';
 
 /** Pesan dari tombol utama Hero */
 export const HERO_WA_MESSAGE =
-  'Halo Avral Tech, saya tertarik merapikan pencatatan usaha saya. Mau tanya-tanya dulu tentang sistemnya.';
+  'Halo Avral Technologies, saya tertarik merapikan pencatatan usaha saya. Mau tanya-tanya dulu tentang sistemnya.';
 
 /** Pesan dari kartu Sektor Kustom / Usaha Lainnya */
 export const CUSTOM_SECTOR_WA_MESSAGE =
-  'Halo Avral Tech, saya punya jenis usaha khusus dan ingin tanya apakah bisa dibuatkan sistem yang sesuai dengan alur kerja usaha saya?';
+  'Halo Avral Technologies, saya punya jenis usaha khusus dan ingin tanya apakah bisa dibuatkan sistem yang sesuai dengan alur kerja usaha saya?';
 
 /** Pesan dari ajakan konsultasi pre-footer */
 export const PREFOOTER_WA_MESSAGE =
-  'Halo Avral Tech, saya ingin konsultasi sistem khusus untuk kebutuhan usaha saya. Mau tahu alur dan perkiraan biayanya.';
+  'Halo Avral Technologies, saya ingin konsultasi sistem khusus untuk kebutuhan usaha saya. Mau tahu alur dan perkiraan biayanya.';
 
 /** Pesan dari halaman detail project, menyebut nama project. */
 export function projectWaMessage(projectTitle: string): string {
-  return `Halo Avral Tech, saya lihat project ${projectTitle} dan usaha saya mirip. Saya ingin konsultasi.`;
+  return `Halo Avral Technologies, saya lihat project ${projectTitle} dan usaha saya mirip. Saya ingin konsultasi.`;
 }
 
 /** Bangun tautan wa.me dengan pesan yang sudah ter-encode. */

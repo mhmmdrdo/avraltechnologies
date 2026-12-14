@@ -3,7 +3,7 @@
  * Semua nomor telepon, email, dan Pixel ID dibaca dari file ini.
  */
 export const site = {
-  brand: 'Avral Tech',
+  brand: 'Avral Technologies',
   tagline: 'Web • Mobile • Data Management',
   address: 'Jl. Bata No.91 Taman Karya, Kecamatan Tampan, Pekanbaru, Riau',
   city: 'Pekanbaru, Riau',
